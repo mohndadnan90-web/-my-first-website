@@ -1,366 +1,325 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08251c">
-<title>نور الإيمان</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفيق المسلم - أذكار وقرآن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#071c16;color:#f7f1df;
- font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",
- "SF Pro Text","Cairo",Arial,sans-serif;
-}
-header{
- padding:30px 15px;text-align:center;
- background:radial-gradient(circle,#205c43,#08251c 75%);
- border-bottom:1px solid #bda15b;
-}
-.logo{font-size:55px}
-h1,h2{color:#e4c77e}
-h1{font-size:32px}
-p{line-height:2}
-button,input{font:inherit}
-button{
- cursor:pointer;border:0;border-radius:13px;
- padding:12px 16px;
-}
-.primary{background:#087de0;color:white}
-.gold{background:#c5a65c;color:#17251b}
-.back{background:#244c3c;color:white}
-.container{max-width:950px;margin:auto;padding:18px}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;margin-top:22px
-}
-.tile{
- min-height:120px;background:linear-gradient(145deg,#174b38,#102d22);
- border:1px solid #9e8750;color:#f5e6bd;
- padding:18px 8px;border-radius:18px;
- font-size:16px;transition:.2s
-}
-.tile:active{transform:scale(.96)}
-.tile span{display:block;font-size:32px;margin-bottom:10px}
-.panel{
- background:#103427;border:1px solid #816e40;
- border-radius:18px;padding:17px;margin-top:16px
-}
-.hidden{display:none!important}
-input{
- width:100%;padding:13px;border-radius:12px;
- border:1px solid #9e8750;background:#0b281e;
- color:white;margin:10px 0
-}
-.surah{
- width:100%;display:flex;justify-content:space-between;
- align-items:center;text-align:right;margin:7px 0;
- background:#174333;color:white;border:1px solid #466d51
-}
-.ayah{
- background:#153d2d;border-radius:15px;
- padding:18px;margin:12px 0;
- border-right:3px solid #d5b76b;
-}
-.arabic{
- font-family:"Amiri",serif;font-size:25px;
- line-height:2.2;text-align:center;color:#fff1d1
-}
-.number{color:#d9bd75;font-size:14px}
-.small{font-size:13px;color:#c6d6c9}
-.count{font-size:24px;color:#e5c979;margin:12px}
-footer{text-align:center;padding:35px;color:#e3c77e;line-height:2}
-a{color:#f0d58a}
-</style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+            background: #091522;
+        }
+
+        /* خلفية قرآنية متحركة هادئة */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #071921, #0e3842, #122b40, #081c24);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+        }
+
+        /* زخارف آيات متحركة في الخلفية */
+        .floating-verses {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            font-family: 'Amiri', serif;
+            color: rgba(255, 255, 255, 0.06);
+            font-size: 2.2rem;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .verse {
+            position: absolute;
+            white-space: nowrap;
+            animation: floatUp 25s linear infinite;
+        }
+
+        .verse:nth-child(1) { left: 10%; animation-duration: 22s; animation-delay: 0s; }
+        .verse:nth-child(2) { left: 45%; animation-duration: 28s; animation-delay: 5s; font-size: 2.8rem; }
+        .verse:nth-child(3) { left: 75%; animation-duration: 24s; animation-delay: 2s; }
+        .verse:nth-child(4) { left: 25%; animation-duration: 30s; animation-delay: 10s; font-size: 2.5rem; }
+        .verse:nth-child(5) { left: 60%; animation-duration: 26s; animation-delay: 14s; }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-20vh); opacity: 0; }
+        }
+
+        /* شاشة البداية */
+        #welcome-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.6s ease;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            color: #e2c07d;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        /* الزر الأزرق للدخول */
+        .enter-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.3rem;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0, 123, 255, 0.65);
+            background: linear-gradient(135deg, #1a88ff, #0062cc);
+        }
+
+        /* شاشة المربعات الرئيسية */
+        #main-content {
+            display: none;
+            padding: 30px 20px 100px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-title {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: #e2c07d;
+            margin-bottom: 30px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 140px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.14);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-num {
+            background: rgba(0, 123, 255, 0.25);
+            color: #60a5fa;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: #f8fafc;
+            line-height: 1.5;
+        }
+
+        /* النافذة المنبثقة لعرض المحتوى */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #0f2433;
+            border: 1px solid #1e3a52;
+            border-radius: 18px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: #e2c07d;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .modal-body {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #e2e8f0;
+            white-space: pre-line;
+        }
+
+        /* شريط الصلاة على النبي ﷺ في الأسفل */
+        .salawat-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(7, 20, 31, 0.95);
+            border-top: 1px solid rgba(226, 192, 125, 0.3);
+            padding: 14px 20px;
+            text-align: center;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+        }
+
+        .salawat-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: #e2c07d;
+            letter-spacing: 0.5px;
+        }
+    </style>
 </head>
 <body>
 
-<header>
- <div class="logo">۞ 📖 ۞</div>
- <h1>نور الإيمان</h1>
- <p>بالقرآن تحيا القلوب وبذكر الله تطمئن النفوس</p>
- <div class="small">مكتبتك الإسلامية المتكاملة</div>
-</header>
+    <!-- الخلفية المتحركة -->
+    <div class="animated-bg">
+        <div class="floating-verses">
+            <div class="verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
+            <div class="verse">﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾</div>
+            <div class="verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</div>
+            <div class="verse">﴿ إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ﴾</div>
+            <div class="verse">﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً ﴾</div>
+        </div>
+    </div>
 
-<main class="container">
+    <!-- الشاشة الأولى: الترحيب والزر الأزرق -->
+    <div id="welcome-screen">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <p class="subtitle">مرحباً بك في واحة الذكر والقرآن، حصن المسلم اليومي</p>
+        <button class="enter-btn" onclick="enterSite()">اضغط هنا</button>
+    </div>
 
-<div id="menu">
- <h2 style="text-align:center">مرحباً بك في نور الإيمان</h2>
- <p style="text-align:center">اختر القسم الذي تريد زيارته</p>
+    <!-- الشاشة الثانية: المربعات السبعة -->
+    <div id="main-content">
+        <h2 class="header-title">الأقسام الإسلامية</h2>
+        
+        <div class="grid-container">
+            <!-- المربع الأول -->
+            <div class="card" onclick="openSection(1)">
+                <div class="card-num">1</div>
+                <h3>أذكار الصباح</h3>
+            </div>
 
- <div class="grid">
-  <button class="tile" onclick="azkar('morning')"><span>🌅</span>أذكار الصباح</button>
-  <button class="tile" onclick="azkar('evening')"><span>🌙</span>أذكار المساء</button>
-  <button class="tile" onclick="showQuran()"><span>📖</span>القرآن الكريم</button>
-  <button class="tile" onclick="showTafsir()"><span>✨</span>تفسير القرآن</button>
-  <button class="tile" onclick="showPrayer()"><span>💧</span>الوضوء والغسل والصلاة</button>
-  <button class="tile" onclick="showDuas()"><span>🤲</span>الأدعية</button>
-  <button class="tile" onclick="showFriday()"><span>🕌</span>أذكار الجمعة</button>
-  <button class="tile" onclick="showAyat()"><span>⭐</span>آية الكرسي</button>
- </div>
-</div>
+            <!-- المربع الثاني -->
+            <div class="card" onclick="openSection(2)">
+                <div class="card-num">2</div>
+                <h3>أذكار المساء</h3>
+            </div>
 
-<section id="page" class="hidden">
- <button class="back" onclick="home()">← الرئيسية</button>
- <h2 id="title"></h2>
- <div id="body"></div>
-</section>
+            <!-- المربع الثالث -->
+            <div class="card" onclick="openSection(3)">
+                <div class="card-num">3</div>
+                <h3>قراءة القرآن</h3>
+            </div>
 
-<footer>
- الحمد لله رب العالمين
- <h2>اللهم صل وسلم على نبينا محمد ﷺ</h2>
-</footer>
-</main>
+            <!-- المربع الرابع -->
+            <div class="card" onclick="openSection(4)">
+                <div class="card-num">4</div>
+                <h3>معاني الآيات</h3>
+            </div>
 
-<script>
-const API="https://api.alquran.cloud/v1";
-const $=id=>document.getElementById(id);
-
-function openPage(title){
- $("menu").classList.add("hidden");
- $("page").classList.remove("hidden");
- $("title").textContent=title;
- $("body").innerHTML="";
- window.scrollTo(0,0);
-}
-function home(){
- $("page").classList.add("hidden");
- $("menu").classList.remove("hidden");
- window.scrollTo(0,0);
-}
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-async function get(url){
- const r=await fetch(url);
- if(!r.ok)throw Error("تعذر الاتصال بالمصدر");
- const j=await r.json();
- if(j.code!==200)throw Error("لم تصل البيانات");
- return j.data;
-}
-function loading(){
- $("body").innerHTML='<div class="panel">جاري تحميل المحتوى... يرجى الانتظار</div>';
-}
-
-// القرآن الكريم
-async function showQuran(){
- openPage("📖 القرآن الكريم");
- loading();
- try{
- const surahs=await get(API+"/surah");
- $("body").innerHTML=`
- <input id="search" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
- <div class="small">عدد سور القرآن الكريم: 114 سورة</div>
- <div id="surahList"></div>`;
- window.allSurahs=surahs;
- renderSurahs(surahs);
- }catch(e){error(e)}
-}
-function renderSurahs(list){
- $("surahList").innerHTML=list.map(s=>`
- <button class="surah" onclick="readSurah(${s.number})">
- <span>${s.number}. ${safe(s.name)}</span>
- <span class="small">${s.numberOfAyahs} آية</span>
- </button>`).join("");
-}
-function filterSurahs(){
- const q=$("search").value.trim();
- renderSurahs(window.allSurahs.filter(s=>s.name.includes(q)||
- s.englishName.includes(q)||String(s.number)===q));
-}
-async function readSurah(n){
- openPage("📖 قراءة القرآن الكريم");
- loading();
- try{
- const data=await get(API+"/surah/"+n+"/quran-uthmani");
- let audio=null;
- try{audio=await get(API+"/surah/"+n+"/ar.alafasy")}catch(e){}
- $("title").textContent=data.name+" — "+data.numberOfAyahs+" آية";
- $("body").innerHTML=`
- <div class="panel" style="text-align:center">
- <h2>${safe(data.name)}</h2>
- <p>${data.revelationType==="Meccan"?"مكية":"مدنية"} • ${data.numberOfAyahs} آية</p>
- </div>
- <button class="back" onclick="showQuran()">قائمة السور</button>
- <div id="verses"></div>`;
- $("verses").innerHTML=data.ayahs.map((a,i)=>{
- const au=audio?.ayahs?.[i]?.audio;
- return `<div class="ayah">
- <div class="arabic">${safe(a.text)}</div>
- <div class="number" style="text-align:center">﴿ ${a.numberInSurah} ﴾</div>
- ${au?`<audio controls preload="none" style="width:100%;margin-top:12px"><source src="${safe(au)}" type="audio/mpeg"></audio>`:""}
- <button class="back" onclick="verseTafsir(${n},${a.numberInSurah})">تفسير الآية</button>
- </div>`;
- }).join("");
- }catch(e){error(e)}
-}
-async function verseTafsir(s,a){
- try{
- const d=await get(API+`/ayah/${s}:${a}/ar.muyassar`);
- alert("تفسير الآية:\n\n"+d.text);
- }catch(e){
- alert("تعذر تحميل التفسير الآن. يمكنك مراجعة تفسير الآية من مصدر موثوق.");
- }
-}
-
-// التفسير
-function showTafsir(){
- openPage("✨ تفسير القرآن الكريم");
- $("body").innerHTML=`
- <div class="panel">
- <p>اختر سورة ثم افتح آياتها واقرأ التفسير الميسر إن توفر.</p>
- <button class="primary" onclick="showQuran()">اختيار سورة للتفسير</button>
- <p><a href="https://quran.com/ar" target="_blank">فتح القرآن والتفسير على Quran.com</a></p>
- </div>`;
-}
-
-// الأذكار والعداد
-const adhkar={
- morning:[
- ["أصبحنا وأصبح الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],
- ["اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.",1],
- ["رضيت بالله رباً وبالإسلام ديناً وبمحمد ﷺ نبياً.",3],
- ["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.",3],
- ["أعوذ بكلمات الله التامات من شر ما خلق.",3],
- ["سبحان الله وبحمده.",100],
- ["اللهم إني أسألك العفو والعافية في الدنيا والآخرة.",1]
- ],
- evening:[
- ["أمسينا وأمسى الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],
- ["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.",1],
- ["رضيت بالله رباً وبالإسلام ديناً وبمحمد ﷺ نبياً.",3],
- ["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.",3],
- ["أعوذ بكلمات الله التامات من شر ما خلق.",3],
- ["سبحان الله وبحمده.",100],
- ["اللهم إني أسألك العفو والعافية في الدنيا والآخرة.",1]
- ]
-};
-function azkar(type){
- const title=type==="morning"?"أذكار الصباح":"أذكار المساء";
- openPage("🌙 "+title);
- $("body").innerHTML=adhkar[type].map((z,i)=>`
- <div class="ayah">
- <div class="arabic">${safe(z[0])}</div>
- <div class="count" id="count${i}">0 / ${z[1]}</div>
- <button class="primary" onclick="countZ(${i},${z[1]})">تسبيح / تكرار</button>
- <button class="gold" onclick="resetZ(${i})">إعادة</button>
- </div>`).join("");
- window.zcounts=adhkar[type].map(()=>0);
-}
-function countZ(i,max){
- if(window.zcounts[i]<max)window.zcounts[i]++;
- $("count"+i).textContent=window.zcounts[i]+" / "+max;
-}
-function resetZ(i){
- window.zcounts[i]=0;
- const max=adhkar[window.currentAzkar||"morning"]?.[i]?.[1];
- $("count"+i).textContent=window.zcounts[i]+" / "+(max||1);
-}
-
-// الأدعية
-function showDuas(){
- openPage("🤲 الأدعية المأثورة");
- const duas=[
- "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.",
- "رب اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب.",
- "اللهم إني أسألك الهدى والتقى والعفاف والغنى.",
- "اللهم أعني على ذكرك وشكرك وحسن عبادتك.",
- "يا مقلب القلوب ثبت قلبي على دينك.",
- "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة.",
- "اللهم إني أسألك العفو والعافية في الدنيا والآخرة."
- ];
- $("body").innerHTML=duas.map(d=>`
- <div class="ayah">
- <div class="arabic">${safe(d)}</div>
- <button class="gold" onclick="copyText('${safe(d)}')">نسخ الدعاء</button>
- </div>`).join("");
-}
-function copyText(t){
- navigator.clipboard?.writeText(t).then(()=>alert("تم النسخ")).catch(()=>alert(t));
-}
-
-// الوضوء والغسل والصلاة
-function showPrayer(){
- openPage("💧 الطهارة والصلاة");
- const sections=[
- ["كيفية الوضوء",[
- "النية بالقلب والتسمية.",
- "غسل الكفين ثلاث مرات.",
- "المضمضة والاستنشاق.",
- "غسل الوجه ثلاث مرات.",
- "غسل اليدين إلى المرفقين.",
- "مسح الرأس والأذنين.",
- "غسل القدمين إلى الكعبين."
- ]],
- ["كيفية غسل الجنابة",[
- "النية بالقلب.",
- "غسل اليدين وإزالة الأذى.",
- "الوضوء كوضوء الصلاة.",
- "إيصال الماء إلى أصول الشعر.",
- "تعميم الماء على جميع البدن."
- ]],
- ["كيفية الصلاة",[
- "استقبال القبلة والنية بالقلب.",
- "تكبيرة الإحرام.",
- "قراءة الفاتحة وما تيسر من القرآن.",
- "الركوع ثم الاعتدال.",
- "السجود والجلوس بين السجدتين.",
- "إتمام الركعات والتشهد.",
- "التسليم."
- ]]
- ];
- $("body").innerHTML=sections.map(s=>`
- <div class="panel"><h2>${s[0]}</h2>
- ${s[1].map((v,i)=>`<p>${i+1}. ${v}</p>`).join("")}
- </div>`).join("")+
- `<p class="small">هذا ملخص تعليمي، وقد تختلف بعض التفاصيل باختلاف المذهب والحالة. للتعلم الدقيق راجع معلماً موثوقاً.</p>`;
-}
-
-// آية الكرسي
-async function showAyat(){
- openPage("⭐ آية الكرسي");
- loading();
- try{
- const a=await get(API+"/ayah/2:255/quran-uthmani");
- $("body").innerHTML=`
- <div class="ayah">
- <h2 style="text-align:center">آية الكرسي</h2>
- <div class="arabic">${safe(a.text)}</div>
- <p style="text-align:center">سورة البقرة — الآية 255</p>
- </div>`;
- }catch(e){error(e)}
-}
-
-// الجمعة
-function showFriday(){
- openPage("🕌 يوم الجمعة");
- $("body").innerHTML=`
- <div class="panel">
- <h2>من أعمال يوم الجمعة</h2>
- <p>الإكثار من الصلاة والسلام على النبي ﷺ.</p>
- <p>قراءة سورة الكهف.</p>
- <p>الإكثار من الدعاء وتحري ساعة الإجابة.</p>
- <button class="primary" onclick="readSurah(18)">قراءة سورة الكهف كاملة</button>
- </div>
- <div class="panel">
- <h2>الصلاة على النبي ﷺ</h2>
- <div class="arabic">اللهم صل وسلم وبارك على نبينا محمد ﷺ</div>
- <button class="gold" onclick="copyText('اللهم صل وسلم وبارك على نبينا محمد ﷺ')">نسخ الصلاة على النبي</button>
- </div>`;
-}
-function error(e){
- $("body").innerHTML=`
- <div class="panel">
- <h2>تعذر تحميل البيانات</h2>
- <p>تأكد من اتصال الإنترنت ثم حاول مجدداً.</p>
- <button class="primary" onclick="showQuran()">إعادة المحاولة</button>
- </div>`;
- console.log(e);
-}
-</script>
-</body>
-</html>
+            <!-- المربع الخامس -->
+            <div class="card" onclick="openSection(5)">
+          
