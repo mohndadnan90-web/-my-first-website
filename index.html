@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رفيق المسلم - أذكار وقرآن</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>حقيبة المسلم</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap');
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -13,51 +14,41 @@
         }
 
         body {
-            font-family: 'Tajawal', sans-serif;
-            min-height: 100vh;
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b192c;
             color: #ffffff;
             overflow-x: hidden;
-            position: relative;
-            background: #091522;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        /* خلفية قرآنية متحركة هادئة */
+        /* الخلفية المتحركة */
         .animated-bg {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
-            background: linear-gradient(-45deg, #071921, #0e3842, #122b40, #081c24);
+            background: linear-gradient(135deg, #091526 0%, #16325b 50%, #091526 100%);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
-            overflow: hidden;
+            z-index: -2;
         }
 
-        /* زخارف آيات متحركة في الخلفية */
-        .floating-verses {
-            position: absolute;
+        /* زخارف إسلامية متحركة في الخلفية */
+        .quran-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            font-family: 'Amiri', serif;
-            color: rgba(255, 255, 255, 0.06);
-            font-size: 2.2rem;
-            user-select: none;
-            pointer-events: none;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+            background-size: 40px 40px;
+            animation: movePattern 30s linear infinite;
+            z-index: -1;
         }
-
-        .verse {
-            position: absolute;
-            white-space: nowrap;
-            animation: floatUp 25s linear infinite;
-        }
-
-        .verse:nth-child(1) { left: 10%; animation-duration: 22s; animation-delay: 0s; }
-        .verse:nth-child(2) { left: 45%; animation-duration: 28s; animation-delay: 5s; font-size: 2.8rem; }
-        .verse:nth-child(3) { left: 75%; animation-duration: 24s; animation-delay: 2s; }
-        .verse:nth-child(4) { left: 25%; animation-duration: 30s; animation-delay: 10s; font-size: 2.5rem; }
-        .verse:nth-child(5) { left: 60%; animation-duration: 26s; animation-delay: 14s; }
 
         @keyframes gradientBG {
             0% { background-position: 0% 50%; }
@@ -65,67 +56,63 @@
             100% { background-position: 0% 50%; }
         }
 
-        @keyframes floatUp {
-            0% { transform: translateY(110vh); opacity: 0; }
-            20% { opacity: 1; }
-            80% { opacity: 1; }
-            100% { transform: translateY(-20vh); opacity: 0; }
+        @keyframes movePattern {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
         }
 
         /* شاشة البداية */
         #welcome-screen {
+            height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
             text-align: center;
             padding: 20px;
-            transition: opacity 0.6s ease;
+            transition: opacity 0.5s ease;
         }
 
-        .bismillah {
+        .quran-verse {
             font-family: 'Amiri', serif;
-            font-size: 2.8rem;
-            color: #e2c07d;
-            margin-bottom: 15px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            font-size: 2.2rem;
+            color: #f8d278;
+            margin-bottom: 30px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            animation: floatText 3s ease-in-out infinite;
         }
 
-        .subtitle {
-            font-size: 1.2rem;
-            color: #cbd5e1;
-            margin-bottom: 35px;
-            max-width: 500px;
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
-        /* الزر الأزرق للدخول */
-        .enter-btn {
-            background: linear-gradient(135deg, #007bff, #0056b3);
+        /* الزر الأزرق */
+        .blue-btn {
+            background: linear-gradient(45deg, #0066ff, #00aaff);
             color: white;
             border: none;
-            padding: 16px 45px;
-            font-size: 1.3rem;
-            font-family: 'Tajawal', sans-serif;
-            font-weight: 700;
+            padding: 15px 45px;
+            font-size: 1.4rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.45);
-            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .enter-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 12px 30px rgba(0, 123, 255, 0.65);
-            background: linear-gradient(135deg, #1a88ff, #0062cc);
+        .blue-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 170, 255, 0.9);
         }
 
         /* شاشة المربعات الرئيسية */
         #main-content {
             display: none;
-            padding: 30px 20px 100px 20px;
+            width: 100%;
             max-width: 1000px;
-            margin: 0 auto;
+            padding: 40px 20px;
             animation: fadeIn 0.8s ease;
         }
 
@@ -134,25 +121,18 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .header-title {
-            text-align: center;
-            font-family: 'Amiri', serif;
-            font-size: 2.2rem;
-            color: #e2c07d;
-            margin-bottom: 30px;
-        }
-
         .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            margin-bottom: 40px;
         }
 
-        .card {
+        .box {
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
+            border-radius: 15px;
             padding: 25px 20px;
             text-align: center;
             cursor: pointer;
@@ -164,34 +144,32 @@
             min-height: 140px;
         }
 
-        .card:hover {
+        .box:hover {
+            background: rgba(0, 136, 255, 0.25);
+            border-color: #00aaff;
             transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.14);
-            border-color: #38bdf8;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
         }
 
-        .card-num {
-            background: rgba(0, 123, 255, 0.25);
-            color: #60a5fa;
-            width: 34px;
-            height: 34px;
+        .box-number {
+            background: #0088ff;
+            color: white;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            margin-bottom: 12px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
         }
 
-        .card h3 {
-            font-size: 1.25rem;
-            color: #f8fafc;
+        .box h3 {
+            font-size: 1.2rem;
+            color: #ffffff;
             line-height: 1.5;
         }
 
-        /* النافذة المنبثقة لعرض المحتوى */
+        /* نافذة عرض المحتوى عند الضغط على مربع */
         .modal {
             display: none;
             position: fixed;
@@ -200,126 +178,119 @@
             width: 100%;
             height: 100%;
             background: rgba(0, 0, 0, 0.8);
-            z-index: 100;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            z-index: 100;
         }
 
         .modal-content {
-            background: #0f2433;
-            border: 1px solid #1e3a52;
-            border-radius: 18px;
-            max-width: 650px;
+            background: #122643;
+            border: 1px solid #00aaff;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
             width: 100%;
             max-height: 80vh;
             overflow-y: auto;
-            padding: 30px;
             position: relative;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            text-align: right;
+            line-height: 1.8;
         }
 
         .close-btn {
             position: absolute;
             top: 15px;
             left: 20px;
-            background: #ef4444;
-            color: white;
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            font-size: 1.1rem;
+            font-size: 1.8rem;
+            color: #ff5555;
             cursor: pointer;
+            background: none;
+            border: none;
         }
 
         .modal-title {
-            font-family: 'Amiri', serif;
-            font-size: 1.8rem;
-            color: #e2c07d;
-            margin-bottom: 20px;
+            color: #f8d278;
+            margin-bottom: 15px;
             border-bottom: 1px solid rgba(255,255,255,0.1);
             padding-bottom: 10px;
         }
 
-        .modal-body {
-            font-size: 1.15rem;
-            line-height: 1.9;
-            color: #e2e8f0;
-            white-space: pre-line;
-        }
-
-        /* شريط الصلاة على النبي ﷺ في الأسفل */
-        .salawat-footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(7, 20, 31, 0.95);
-            border-top: 1px solid rgba(226, 192, 125, 0.3);
-            padding: 14px 20px;
+        /* التذييل - الصلاة على النبي */
+        footer {
+            margin-top: auto;
+            padding: 20px;
             text-align: center;
-            z-index: 50;
-            backdrop-filter: blur(8px);
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .salawat-text {
+        .salawat {
             font-family: 'Amiri', serif;
-            font-size: 1.4rem;
-            color: #e2c07d;
-            letter-spacing: 0.5px;
+            font-size: 1.5rem;
+            color: #f8d278;
         }
     </style>
 </head>
 <body>
 
-    <!-- الخلفية المتحركة -->
-    <div class="animated-bg">
-        <div class="floating-verses">
-            <div class="verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
-            <div class="verse">﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾</div>
-            <div class="verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</div>
-            <div class="verse">﴿ إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ﴾</div>
-            <div class="verse">﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً ﴾</div>
-        </div>
-    </div>
+    <div class="animated-bg"></div>
+    <div class="quran-pattern"></div>
 
-    <!-- الشاشة الأولى: الترحيب والزر الأزرق -->
+    <!-- الشاشة الأولى -->
     <div id="welcome-screen">
-        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <p class="subtitle">مرحباً بك في واحة الذكر والقرآن، حصن المسلم اليومي</p>
-        <button class="enter-btn" onclick="enterSite()">اضغط هنا</button>
+        <div class="quran-verse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
+        <button class="blue-btn" onclick="enterSite()">اضغط هنا</button>
     </div>
 
-    <!-- الشاشة الثانية: المربعات السبعة -->
+    <!-- الشاشة الثانية (المربعات) -->
     <div id="main-content">
-        <h2 class="header-title">الأقسام الإسلامية</h2>
-        
         <div class="grid-container">
             <!-- المربع الأول -->
-            <div class="card" onclick="openSection(1)">
-                <div class="card-num">1</div>
+            <div class="box" onclick="openModal('أذكار الصباح', 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ... (يمكنك إضافة باقي الأذكار هنا)')">
+                <div class="box-number">1</div>
                 <h3>أذكار الصباح</h3>
             </div>
 
             <!-- المربع الثاني -->
-            <div class="card" onclick="openSection(2)">
-                <div class="card-num">2</div>
+            <div class="box" onclick="openModal('أذكار المساء', 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ... (يمكنك إضافة باقي الأذكار هنا)')">
+                <div class="box-number">2</div>
                 <h3>أذكار المساء</h3>
             </div>
 
             <!-- المربع الثالث -->
-            <div class="card" onclick="openSection(3)">
-                <div class="card-num">3</div>
+            <div class="box" onclick="openModal('قراءة القرآن الكريم', 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾... (يمكنك إضافة السور أو رابط المصحف هنا)')">
+                <div class="box-number">3</div>
                 <h3>قراءة القرآن</h3>
             </div>
 
             <!-- المربع الرابع -->
-            <div class="card" onclick="openSection(4)">
-                <div class="card-num">4</div>
+            <div class="box" onclick="openModal('معاني الآيات', 'تفسير ومعاني الآيات الكريمة: (الصمد): السيد الذي يُقصد في الحوائج، (الغاسق): الليل إذا أظلم... (أضف المعاني التي تريدها هنا)')">
+                <div class="box-number">4</div>
                 <h3>معاني الآيات</h3>
             </div>
 
             <!-- المربع الخامس -->
-            <div class="card" onclick="openSection(5)">
+            <div class="box" onclick="openModal('كيفية الوضوء واغتسال الجنابة والصلاة', '1. الوضوء: النية، التسمية، غسل الكفين، المضمضة والاستنشاق، غسل الوجه، اليدين إلى المرفقين، مسح الرأس والأذنين، غسل الرجلين.<br>2. الغسل: النية، التسمية، غسل اليدين، غسل الفرج، الوضوء، إفاضة الماء على الرأس ثم سائر الجسد.<br>3. الصلاة: استقبال القبلة، تكبيرة الإحرام، قراءة الفاتحة، الركوع، السجود، التشهد، التسليم.')">
+                <div class="box-number">5</div>
+                <h3>كيفية الوضوء واغتسال الجنابة والصلاة</h3>
+            </div>
+
+            <!-- المربع السادس -->
+            <div class="box" onclick="openModal('أدعية مختارة', 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.<br>اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.')">
+                <div class="box-number">6</div>
+                <h3>أدعية</h3>
+            </div>
+
+            <!-- المربع السابع -->
+            <div class="box" onclick="openModal('أذكار الجمعة وسورة الكرسي وأدعية', '<strong>آية الكرسي:</strong> اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...<br><br><strong>يوم الجمعة:</strong> الإكثار من الصلاة على النبي ﷺ، وقراءة سورة الكهف، وتحري ساعة الاستجابة.')">
+                <div class="box-number">7</div>
+                <h3>أذكار الجمعة وآية الكرسي وأدعية</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة عرض التفاصيل -->
+    <div id="content-modal" class="modal" onclick="closeModal(event)">
           
