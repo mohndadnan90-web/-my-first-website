@@ -1,78 +1,319 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>رابط الأذكار والقرآن</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg1:#04131f;--bg2:#0a2a3d;--gold:#e6c877;--blue:#1e88e5;--card:rgba(255,255,255,.07);--text:#f2f6f8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;font-family:Tajawal,Tahoma,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow-x:hidden}
-#bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-#bg span{position:absolute;bottom:-60px;font-family:Amiri,serif;color:var(--gold);opacity:0;white-space:nowrap;animation:rise linear infinite}
-@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.35}85%{opacity:.35}100%{transform:translateY(-115vh);opacity:0}}
-main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:24px 16px 48px}
-#hero{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
-#hero h1{font-family:Amiri,serif;font-size:2.4rem;margin:0;color:var(--gold)}
-#hero p{margin:0;opacity:.85;font-size:1.05rem}
-.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:14px 38px;font:700 1.15rem Tajawal,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(30,136,229,.45);text-decoration:none;display:inline-block}
-.btn:active{transform:scale(.97)}
-#boxes{display:none}
-#boxes h2{font-family:Amiri,serif;color:var(--gold);text-align:center;font-size:1.8rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{background:var(--card);border:1px solid rgba(230,200,119,.3);border-radius:16px;padding:22px 10px;text-align:center;cursor:pointer;font:700 1.05rem Tajawal,sans-serif;color:var(--text);backdrop-filter:blur(6px)}
-.box b{display:block;font-size:1.8rem;margin-bottom:6px}
-.box:last-child{grid-column:1/-1}
-#panel{position:fixed;inset:0;z-index:5;background:rgba(4,19,31,.96);display:none;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(30px + env(safe-area-inset-bottom,0px))}
-#panel .in{max-width:680px;margin:0 auto}
-#panel h3{font-family:Amiri,serif;color:var(--gold);font-size:1.7rem;text-align:center}
-.item{background:var(--card);border-radius:12px;padding:14px;margin:10px 0;font-family:Amiri,serif;font-size:1.35rem;line-height:2}
-.item small{display:block;font:400 .9rem Tajawal,sans-serif;opacity:.7}
-.item ol,.item ul{margin:0;padding-inline-start:22px;font-family:Tajawal,sans-serif;font-size:1.05rem;line-height:1.9}
-.close{background:#333c46;margin-bottom:8px}
-#cnt{font-size:2rem;color:var(--gold);text-align:center;margin:8px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنصة الإسلامية الشاملة</title>
+    <!-- خط عربي عريض شبيه بخط الآيفون (SF Arabic / Tajawal & Cairo ExtraBold) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #007AFF; /* أزرق آيفون */
+            --primary-blue-hover: #0056b3;
+            --bg-dark: #070d19;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --gold-accent: #f5c542;
+            --text-light: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* تطبيق خط الآيفون العريض على كامل الصفحة */
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "Cairo", sans-serif;
+            font-weight: 800;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية قرآنية متحركة */
+        .quran-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, #112240 0%, #050a14 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            opacity: 0.22;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .marquee-line {
+            white-space: nowrap;
+            font-family: 'Amiri Quran', serif;
+            font-size: 2.4rem;
+            color: var(--gold-accent);
+            animation: scrollText 45s linear infinite;
+        }
+
+        .marquee-line.reverse {
+            animation-direction: reverse;
+            animation-duration: 55s;
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
+        }
+
+        /* الواجهة الرئيسية (شاشة الترحيب) */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            transition: all 0.5s ease;
+        }
+
+        .hero-section.minimized {
+            min-height: auto;
+            padding-top: 40px;
+            padding-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0, 122, 255, 0.4);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+            max-width: 600px;
+        }
+
+        /* الزر الأزرق: استكشف */
+        .explore-btn {
+            background: linear-gradient(135deg, #007AFF, #0051D5);
+            color: #fff;
+            border: none;
+            padding: 18px 55px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.5);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 122, 255, 0.7);
+        }
+
+        .explore-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* لوحة المربعات الـ 14 */
+        .dashboard-panel {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            padding: 20px;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .dashboard-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 24px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: rgba(0, 122, 255, 0.18);
+            border-color: var(--primary-blue);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 3px 10px;
+            border-radius: 12px;
+            color: var(--gold-accent);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            line-height: 1.45;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        /* نافذة المحتوى عند الضغط على أي مربع */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            color: var(--gold-accent);
+            margin-bottom: 16px;
+            padding-left: 40px;
+        }
+
+        .modal-body {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+        }
+
+        /* عناصر تفاعلية داخل النوافذ (المسبحة وتفسير الأحلام) */
+        .tasbih-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            font-size: 2rem;
+            margin: 20px auto;
+            display: block;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(0, 122, 255, 0.5);
+        }
+
+        .dream-input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #fff;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+
+        .action-btn {
+            margin-top: 12px;
+            background: var(--primary-blue);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+    </style>
 </head>
 <body>
-<div id="bg"></div>
-<main>
-<section id="hero">
-<h1>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h1>
-<p>أذكار وقرآن وأدعية في مكان واحد</p>
-<button class="btn" id="go">اضغط هنا</button>
-</section>
-<section id="boxes">
-<h2>اختر ما تريد</h2>
-<div class="grid" id="grid"></div>
-</section>
-</main>
-<div id="panel"><div class="in"><button class="btn close" id="x">رجوع ←</button><div id="pc"></div></div></div>
-<script>
-var K="اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ";
-function I(t,s){return '<div class="item">'+t+(s?'<small>'+s+'</small>':'')+'</div>'}
-function L(t,a){return '<div class="item"><'+(a||'ol')+'>'+t.map(function(x){return '<li>'+x+'</li>'}).join('')+'</'+(a||'ol')+'></div>'}
-var duas=I("رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ")+I("رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي")+I("يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ")+I("اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ")+I("اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ");
-var sal=I("اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ")+'<div id="cnt">0</div><div style="text-align:center"><button class="btn" id="sb">صلِّ على النبي ﷺ</button></div>';
-var D=[
-["🌅","أذكار الصباح",I(K,"آية الكرسي — مرة")+I("قُلْ هُوَ اللَّهُ أَحَدٌ • الفلق • الناس","ثلاث مرات")+I("أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ")+I("اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ")+I("بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","ثلاث مرات")+I("رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ ﷺ نَبِيًّا","ثلاث مرات")+I("سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","مئة مرة")],
-["🌙","أذكار المساء",I(K,"آية الكرسي — مرة")+I("قُلْ هُوَ اللَّهُ أَحَدٌ • الفلق • الناس","ثلاث مرات")+I("أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ")+I("اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ")+I("أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","ثلاث مرات")+I("سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","مئة مرة")],
-["📖","قراءة القرآن",'<div class="item" style="text-align:center">اقرأ القرآن الكريم كاملًا بالمصحف الإلكتروني<br><br><a class="btn" target="_blank" rel="noopener" href="https://quran.com/ar">افتح المصحف</a></div>'],
-["💡","معاني الآيات",'<div class="item" style="text-align:center">اطّلع على تفسير ومعاني الآيات<br><br><a class="btn" target="_blank" rel="noopener" href="https://tafsir.app">افتح التفسير</a></div>'],
-["💧","الوضوء والغسل والصلاة",'<h3>الوضوء</h3>'+L(["النية والتسمية: بسم الله","غسل الكفين ثلاثًا","المضمضة والاستنشاق ثلاثًا","غسل الوجه ثلاثًا","غسل اليدين إلى المرفقين ثلاثًا","مسح الرأس والأذنين مرة","غسل الرجلين إلى الكعبين ثلاثًا"])+'<h3>غسل الجنابة</h3>'+L(["النية","غسل الكفين ثم الفرج وإزالة الأذى","الوضوء الكامل","صب الماء على الرأس ثلاثًا مع تخليل الشعر","تعميم الماء على سائر الجسد، الأيمن ثم الأيسر"])+'<h3>الصلاة</h3>'+L(["الوضوء واستقبال القبلة والنية","تكبيرة الإحرام ثم دعاء الاستفتاح","قراءة الفاتحة وسورة","الركوع: سبحان ربي العظيم","الرفع: سمع الله لمن حمده، ربنا ولك الحمد","السجود: سبحان ربي الأعلى مرتين","الجلوس بين السجدتين ثم سجدة ثانية","التشهد في الركعة الأخيرة ثم الصلاة الإبراهيمية","التسليم عن اليمين والشمال"])],
-["🤲","أدعية",duas],
-["🕌","الجمعة وآية الكرسي والصلاة على النبي",'<h3>أذكار الجمعة</h3>'+L(["الاغتسال والتطيب ولبس أحسن الثياب","قراءة سورة الكهف في يومها وليلتها","الإكثار من الصلاة على النبي ﷺ","الدعاء في ساعة الإجابة، وهي آخر ساعة بعد العصر على قول كثير من أهل العلم","التبكير إلى صلاة الجمعة"],'ul')+'<h3>آية الكرسي</h3>'+I(K)+'<h3>أدعية</h3>'+duas+'<h3>الصلاة على النبي ﷺ</h3>'+sal]
-];
-var g=document.getElementById('grid');
-D.forEach(function(d,i){var b=document.createElement('button');b.className='box';b.innerHTML='<b>'+d[0]+'</b>'+d[1];b.onclick=function(){open_(i)};g.appendChild(b)});
-document.getElementById('go').onclick=function(){document.getElementById('hero').style.display='none';document.getElementById('boxes').style.display='block';window.scrollTo(0,0)};
-var P=document.getElementById('panel'),n=0;
-function open_(i){var c=D[i][2];document.getElementById('pc').innerHTML='<h3>'+D[i][1]+'</h3>'+c;P.style.display='block';P.scrollTop=0;var s=document.getElementById('sb');if(s){n=0;s.onclick=function(){n++;document.getElementById('cnt').textContent=n}}}
-document.getElementById('x').onclick=function(){P.style.display='none'};
-var V=["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","إِنَّ مَعَ الْعُسْرِ يُسْرًا","وَاذْكُرُوا اللَّهَ كَثِيرًا لَعَلَّكُمْ تُفْلِحُونَ","فَاذْكُرُونِي أَذْكُرْكُمْ","قُلْ هُوَ اللَّهُ أَحَدٌ","وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ"];
-var bg=document.getElementById('bg');
-for(var j=0;j<16;j++){var s=document.createElement('span');s.textContent=V[j%V.length];s.style.left=(Math.random()*70)+'%';s.style.fontSize=(1.1+Math.random()*1.1)+'rem';s.style.animationDuration=(14+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*20)+'s';bg.appendChild(s)}
-</script>
-</body>
-</html>
+
+    <!-- خلفية قرآنية متحركة -->
+    <div class="quran-bg" aria-hidden="true">
+        <div class="marquee-line">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۞ الرَّحْمَٰنِ الرَّحِيمِ ۞ مَالِكِ يَوْمِ الدِّينِ ۞ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۞</div>
+        <div class="marquee-line reverse">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۞</div>
+        <div class="marquee-line">قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ۞ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ۞</div>
+        <div class="marquee-line reverse">تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ ۞ الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۞</div>
+        <div class="marquee-line">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا ۞</div>
+    </div>
+
+    <!-- القسم الرئيسي -->
+    <header class="hero-section" id="heroSection">
+        <h1 class="hero-title">الواحة الإسلامية المتكاملة</h1>
+        <p class="hero-subtitle">رفيقك اليومي للقرآن الكريم، الأذكار، العبادات، والمعرفة الإسلامية في مكان واحد</p>
+        <button class="explore-btn" id="exploreBtn">استكشف ✨</button>
+    </header>
+
+    <!-- لوحة المربعات الـ 14 -->
+    <main class="dashboard-panel" id="dashboardPanel">
+        <div class="cards
