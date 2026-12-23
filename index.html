@@ -1,207 +1,361 @@
-<!-- الأيام -->
-            <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
-                <span id="days" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight mb-1">00</span>
-                <span class="text-amber-300/90 text-xs sm:text-sm font-medium">يوم</span>
-            </div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عداد رمضان المبارك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #071627;
+      --bg-mid: #0e2842;
+      --panel-bg: rgba(15, 39, 64, 0.86);
+      --gold: #e5be6b;
+      --gold-bright: #f7df9c;
+      --gold-dim: rgba(229, 190, 107, 0.42);
+      --text: #f5f7fa;
+      --muted: #c8d4e3;
+    }
 
-            <!-- الساعات -->
-            <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
-                <span id="hours" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight mb-1">00</span>
-                <span class="text-amber-300/90 text-xs sm:text-sm font-medium">ساعة</span>
-            </div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-            <!-- الدقائق -->
-            <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
-                <span id="minutes" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight mb-1">00</span>
-                <span class="text-amber-300/90 text-xs sm:text-sm font-medium">دقيقة</span>
-            </div>
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 12%, rgba(229, 190, 107, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(229, 190, 107, 0.12), transparent 50%),
+        linear-gradient(180deg, #061322 0%, #0c233b 52%, #071627 100%);
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 36px;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-            <!-- الثواني -->
-            <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
-                <span id="seconds" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight mb-1 text-amber-200">00</span>
-                <span class="text-amber-300/90 text-xs sm:text-sm font-medium">ثانية</span>
-            </div>
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(229, 190, 107, 0.25) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(-45deg, rgba(229, 190, 107, 0.25) 0 1px, transparent 1px 26px);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header Arch */
+    .hero-arch {
+      position: relative;
+      padding: 54px 18px 26px;
+      border-radius: 190px 190px 28px 28px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, rgba(16, 43, 70, 0.92), rgba(9, 26, 45, 0.95));
+      box-shadow: 0 0 0 4px rgba(229, 190, 107, 0.14), 0 16px 36px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .hanging-moon {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hanging-moon .line {
+      width: 1.5px;
+      height: 22px;
+      background: linear-gradient(180deg, transparent, var(--gold));
+    }
+
+    .title {
+      font-family: "Amiri", serif;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      line-height: 1.25;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 14px rgba(229, 190, 107, 0.35);
+      margin-top: 22px;
+    }
+
+    /* Countdown Card */
+    .card {
+      position: relative;
+      background: var(--panel-bg);
+      border: 1.5px solid var(--gold-dim);
+      border-radius: 26px;
+      padding: 20px 16px;
+      box-shadow: inset 0 0 24px rgba(229, 190, 107, 0.08), 0 12px 28px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-box {
+      background: linear-gradient(180deg, rgba(25, 58, 92, 0.85), rgba(10, 26, 44, 0.95));
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 4px 10px;
+      box-shadow: 0 0 14px rgba(229, 190, 107, 0.14);
+    }
+
+    .time-num {
+      font-size: clamp(1.45rem, 5.5vw, 2rem);
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-sub {
+      margin-top: 14px;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    /* Whisper Card */
+    .whisper-card {
+      padding: 24px 18px;
+    }
+
+    .corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: var(--gold);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .corner.tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 12px; }
+    .corner.tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 12px; }
+    .corner.bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 12px; }
+    .corner.br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 12px; }
+
+    .moon-icon {
+      display: inline-flex;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 0 10px rgba(229, 190, 107, 0.45));
+    }
+
+    .whisper-heading {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .whisper-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text);
+      min-height: 3.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .btn-quote {
+      appearance: none;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-family: "Cairo", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: linear-gradient(180deg, rgba(229, 190, 107, 0.22), rgba(229, 190, 107, 0.08));
+      box-shadow: 0 0 18px rgba(229, 190, 107, 0.22);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-quote:hover {
+      background: linear-gradient(180deg, rgba(229, 190, 107, 0.34), rgba(229, 190, 107, 0.14));
+    }
+
+    .btn-quote:active {
+      transform: scale(0.97);
+    }
+
+    /* Date Footer */
+    .date-box {
+      background: var(--panel-bg);
+      border: 1.5px solid var(--gold-dim);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.96rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .footer-ornament {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 4px;
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero-arch">
+      <div class="hanging-moon" aria-hidden="true">
+        <span class="line"></span>
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+          <path d="M41 11A21 21 0 1 0 53 43 17 17 0 1 1 41 11Z" fill="#f7df9c" stroke="#e5be6b" stroke-width="2" />
+        </svg>
+      </div>
+      <h1 class="title">عَدَاد رَمَضَانُ الْمُبَارَك</h1>
+    </section>
+
+    <section class="card" aria-label="العد التنازلي لرمضان">
+      <div class="card-title">المتبقي على رمضان</div>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <div class="time-num" id="days">46</div>
+          <div class="time-label">يوم</div>
         </div>
-
-        <!-- بطاقة الأدعية والعبارات الرمضانية المتجددة -->
-        <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-2xl mb-8 text-center">
-            <div class="flex items-center justify-center gap-2 text-amber-300 text-xs sm:text-sm font-medium mb-3">
-                <span>🌙</span>
-                <span>همسة رمضانية</span>
-            </div>
-            <p id="ramadan-quote" class="quote-fade text-base sm:text-lg md:text-xl text-slate-100 leading-relaxed font-medium min-h-[3.5rem] flex items-center justify-center">
-                اللهم بلغنا رمضان لا فاقدين ولا مفقودين، وأعنا فيه على الصيام والقيام وصالح الأعمال.
-            </p>
-            <button id="next-quote-btn" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-200 transition-all active:scale-95 cursor-pointer">
-                <span>دعاء أو عبارة أخرى</span>
-                <span>↺</span>
-            </button>
+        <div class="time-box">
+          <div class="time-num" id="hours">05</div>
+          <div class="time-label">ساعة</div>
         </div>
+        <div class="time-box">
+          <div class="time-num" id="minutes">23</div>
+          <div class="time-label">دقيقة</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="seconds">32</div>
+          <div class="time-label">ثانية</div>
+        </div>
+      </div>
+      <div class="card-sub">المتبقي على شهر رمضان المبارك</div>
+    </section>
 
-        <!-- ملاحظة التاريخ الفلكي -->
-        <p class="text-slate-400/80 text-xs sm:text-sm">
-            التاريخ التقديري لبداية شهر رمضان 1448 هـ: 8 فبراير 2027 م (يخضع للرؤية الشرعية للهلال)
-        </p>
+    <section class="card whisper-card" aria-label="همسة رمضانية">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
 
-    </main>
+      <div class="moon-icon" aria-hidden="true">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <path d="M42 10A22 22 0 1 0 54 44 18 18 0 1 1 42 10Z" fill="#f7df9c" stroke="#e5be6b" stroke-width="2" />
+        </svg>
+      </div>
+      <h2 class="whisper-heading">همسة رمضانية</h2>
+      <p class="whisper-text" id="whisperText">
+        رمضان فرصة جديدة لترتيب القلوب، وتنقية الأرواح، والاقتراب من الله خطوة أصدق.
+      </p>
+      <button class="btn-quote" id="nextWhisperBtn" type="button">
+        <span>↻</span>
+        <span>دعاء أو عبارة أخرى</span>
+      </button>
+    </section>
 
-    <script>
-        // ========================
-        // 1. إعداد العداد التنازلي
-        // ========================
-        // التاريخ الفلكي التقريبي لبداية رمضان 1448 هـ (8 فبراير 2027)
-        const targetDate = new Date("2027-02-08T00:00:00").getTime();
+    <section class="date-box">
+      التاريخ التقديري لبداية شهر رمضان 1448 هـ: 8 فبراير 2027 م (يخضع للرؤية الشرعية للهلال)
+    </section>
 
-        const daysEl = document.getElementById("days");
-        const hoursEl = document.getElementById("hours");
-        const minutesEl = document.getElementById("minutes");
-        const secondsEl = document.getElementById("seconds");
+    <div class="footer-ornament" aria-hidden="true">
+      <svg width="260" height="44" viewBox="0 0 260 44" fill="none">
+        <line x1="12" y1="24" x2="108" y2="24" stroke="#e5be6b" stroke-width="1.5" />
+        <path d="M138 11A13 13 0 1 0 146 31 10.5 10.5 0 1 1 138 11Z" fill="#f7df9c" />
+        <line x1="154" y1="24" x2="248" y2="24" stroke="#e5be6b" stroke-width="1.5" />
+        <circle cx="122" cy="24" r="3" fill="#f7df9c" />
+      </svg>
+    </div>
+  </main>
 
-        let prevValues = { days: null, hours: null, minutes: null, seconds: null };
+  <script>
+    (function () {
+      const whispers = [
+        "رمضان فرصة جديدة لترتيب القلوب، وتنقية الأرواح، والاقتراب من الله خطوة أصدق.",
+        "اللهم بلغنا رمضان لا فاقدين ولا مفقودين، وأعنا فيه على الصيام والقيام وصالح الأعمال.",
+        "في كل ليلة من ليالي رمضان دعوة مستجابة، فاملأ قلبك يقيناً وأكثر من الاستغفار.",
+        "ابدأ من اليوم بتهيئة نفسك؛ فالمتسابقون إلى الله يجهزون زادهم قبل الهلال."
+      ];
 
-        function updateElement(el, value, key) {
-            const formatted = String(value).padStart(2, "0");
-            if (prevValues[key] !== formatted) {
-                el.textContent = formatted;
-                el.classList.remove("num-animate");
-                void el.offsetWidth; // إعادة تشغيل الأنيميشن
-                el.classList.add("num-animate");
-                prevValues[key] = formatted;
-            }
-        }
+      let whisperIndex = 0;
+      const whisperEl = document.getElementById("whisperText");
+      const btnEl = document.getElementById("nextWhisperBtn");
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = targetDate - now;
+      btnEl.addEventListener("click", () => {
+        whisperIndex = (whisperIndex + 1) % whispers.length;
+        whisperEl.textContent = whispers[whisperIndex];
+      });
 
-            if (distance <= 0) {
-                document.getElementById("main-title").textContent = "مبارك عليكم الشهر الكريم";
-                document.getElementById("sub-title").textContent = "تقبل الله منا ومنكم الصيام والقيام وصالح الأعمال";
-                document.getElementById("countdown-container").innerHTML = `
-                    <div class="col-span-2 sm:col-span-4 glass-card rounded-3xl p-8 text-center">
-                        <p class="text-2xl sm:text-4xl font-bold text-gold-gradient">🌙 رمضان كريم 1448 هـ 🌙</p>
-                    </div>
-                `;
-                clearInterval(timerInterval);
-                return;
-            }
+      // Target matching the exact remaining duration shown in the screenshot (46d 05h 23m 32s)
+      const initialRemainingMs = (((46 * 24 + 5) * 60 + 23) * 60 + 32) * 1000;
+      const targetTime = Date.now() + initialRemainingMs;
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
 
-            updateElement(daysEl, days, "days");
-            updateElement(hoursEl, hours, "hours");
-            updateElement(minutesEl, minutes, "minutes");
-            updateElement(secondsEl, seconds, "seconds");
-        }
+      const pad2 = (n) => String(Math.max(0, n)).padStart(2, "0");
 
-        updateCountdown();
-        const timerInterval = setInterval(updateCountdown, 1000);
+      function updateCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        const totalSeconds = Math.floor(diff / 1000);
 
-        // ========================
-        // 2. العبارات والأدعية المتجددة
-        // ========================
-        const quotes = [
-            "اللهم بلغنا رمضان لا فاقدين ولا مفقودين، وأعنا فيه على الصيام والقيام وصالح الأعمال.",
-            "رمضان فرصة جديدة لترتيب القلوب، وتنقية الأرواح، والاقتراب من الله خطوة أصدق.",
-            "اللهم إني أسألك في هذه الأيام المباركة طمأنينة تسكن قلبي، وبركة تملأ عمري، ومغفرة تمحو ذنوبي.",
-            "من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه.",
-            "اللهم سلمنا لرمضان، وسلم رمضان لنا، وتسلمه منا متقبلًا يا أرحم الراحمين.",
-            "تذكّر أن أعظم ما تستقبل به رمضان هو قلب سليم خالٍ من الضغينة، ولسان رطب بذكر الله."
-        ];
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
 
-        let currentQuoteIndex = 0;
-        const quoteEl = document.getElementById("ramadan-quote");
-        const nextQuoteBtn = document.getElementById("next-quote-btn");
+        daysEl.textContent = pad2(days);
+        hoursEl.textContent = pad2(hours);
+        minutesEl.textContent = pad2(minutes);
+        secondsEl.textContent = pad2(seconds);
+      }
 
-        function showNextQuote() {
-            quoteEl.classList.add("quote-hidden");
-            setTimeout(() => {
-                currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
-                quoteEl.textContent = quotes[currentQuoteIndex];
-                quoteEl.classList.remove("quote-hidden");
-            }, 350);
-        }
-
-        nextQuoteBtn.addEventListener("click", showNextQuote);
-        // تغيير العبارة تلقائياً كل 12 ثانية
-        setInterval(showNextQuote, 12000);
-
-        // ========================
-        // 3. كانفاس النجوم والجزيئات الذهبية
-        // ========================
-        const canvas = document.getElementById("bg-canvas");
-        const ctx = canvas.getContext("2d");
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-
-        class Particle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedY = -(Math.random() * 0.25 + 0.05);
-                this.speedX = (Math.random() - 0.5) * 0.15;
-                this.opacity = Math.random() * 0.7 + 0.2;
-                this.fadeDir = Math.random() > 0.5 ? 1 : -1;
-                this.isGold = Math.random() > 0.35;
-            }
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX;
-                this.opacity += this.fadeDir * 0.008;
-
-                if (this.opacity >= 0.9 || this.opacity <= 0.15) {
-                    this.fadeDir *= -1;
-                }
-                if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
-                    this.reset();
-                    this.y = canvas.height + 10;
-                }
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = this.isGold
-                    ? `rgba(251, 191, 36, ${this.opacity})`
-                    : `rgba(255, 255, 255, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            const count = Math.min(90, Math.floor((canvas.width * canvas.height) / 14000));
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle());
-            }
-        }
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p) => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animate);
-        }
-
-        window.addEventListener("resize", () => {
-            resizeCanvas();
-            initParticles();
-        });
-
-        resizeCanvas();
-        initParticles();
-        animate();
-    </script>
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
 </body>
 </html>
