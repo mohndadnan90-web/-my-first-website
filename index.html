@@ -1,223 +1,207 @@
+<!-- الأيام -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
+                <span id="days" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight mb-1">00</span>
+                <span class="text-amber-300/90 text-xs sm:text-sm font-medium">يوم</span>
+            </div>
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>العد التنازلي لشهر رمضان المبارك</title>
-    <!-- تحميل Tailwind CSS للتنسيق السريع والمتجاوب -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- تحميل خط Tajawal كبديل أنيق جداً لخط الآيفون على أجهزة الأندرويد والويندوز -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* إعداد خط الآيفون الأساسي مع البديل الأنيق */
-        :root {
-            --gold-glow: rgba(251, 191, 36, 0.5);
-            --gold-primary: #fbbf24;
-            --gold-light: #fef3c7;
-        }
+            <!-- الساعات -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
+                <span id="hours" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight mb-1">00</span>
+                <span class="text-amber-300/90 text-xs sm:text-sm font-medium">ساعة</span>
+            </div>
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Arabic", "Tajawal", sans-serif;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 55%, #020617 100%);
-            color: #ffffff;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
+            <!-- الدقائق -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
+                <span id="minutes" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight mb-1">00</span>
+                <span class="text-amber-300/90 text-xs sm:text-sm font-medium">دقيقة</span>
+            </div>
 
-        /* خلفية الكانفاس للنجوم والجزيئات الذهبية */
-        #bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* التصميم الزجاجي الفاخر (Glassmorphism) */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(251, 191, 36, 0.4);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 20px rgba(251, 191, 36, 0.15);
-        }
-
-        /* تأرجح الفوانيس المعلقة */
-        @keyframes sway-left {
-            0%, 100% { transform: rotate(-4deg); }
-            50% { transform: rotate(5deg); }
-        }
-
-        @keyframes sway-right {
-            0%, 100% { transform: rotate(5deg); }
-            50% { transform: rotate(-4deg); }
-        }
-
-        .lantern-left {
-            transform-origin: top center;
-            animation: sway-left 5s ease-in-out infinite;
-        }
-
-        .lantern-right {
-            transform-origin: top center;
-            animation: sway-right 6s ease-in-out infinite;
-        }
-
-        /* توهج الهلال الناعم */
-        @keyframes moon-pulse {
-            0%, 100% {
-                filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.45));
-                transform: translateY(0px);
-            }
-            50% {
-                filter: drop-shadow(0 0 32px rgba(251, 191, 36, 0.75));
-                transform: translateY(-6px);
-            }
-        }
-        .moon-glow {
-            animation: moon-pulse 4.5s ease-in-out infinite;
-        }
-
-        /* حركة لطيفة عند تغير الأرقام */
-        @keyframes number-pop {
-            0% { transform: scale(1.12); opacity: 0.7; color: #fef08a; }
-            100% { transform: scale(1); opacity: 1; color: #ffffff; }
-        }
-
-        .num-animate {
-            animation: number-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        /* تأثير تلاشي العبارة عند تغييرها */
-        .quote-fade {
-            transition: opacity 0.35s ease, transform 0.35s ease;
-        }
-
-        .quote-hidden {
-            opacity: 0;
-            transform: translateY(6px);
-        }
-
-        /* توهج ذهبي للنص الرئيسي */
-        .text-gold-gradient {
-            background: linear-gradient(135deg, #fffbeb 0%, #fcd34d 50%, #d97706 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* زينة خطوط ذهبية خفيفة في الخلفية */
-        .ambient-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(90px);
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.35;
-        }
-    </style>
-</head>
-<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-10 selection:bg-amber-400/30 selection:text-amber-100">
-
-    <!-- هالات إضاءة ليلية ناعمة -->
-    <div class="ambient-orb w-72 h-72 bg-purple-600/40 -top-10 -right-10"></div>
-    <div class="ambient-orb w-80 h-80 bg-amber-500/20 bottom-0 -left-16"></div>
-
-    <!-- كانفاس النجوم والجزيئات الذهبية المتحركة -->
-    <canvas id="bg-canvas"></canvas>
-
-    <!-- فوانيس رمضانية معلقة تتأرجح برفق -->
-    <div class="fixed top-0 right-4 sm:right-12 md:right-24 z-10 pointer-events-none lantern-right">
-        <svg class="w-12 sm:w-16 md:w-20 h-auto drop-shadow-[0_0_15px_rgba(251,191,36,0.4)]" viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="40" y1="0" x2="40" y2="75" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.7"/>
-            <path d="M32 75H48L44 85H36L32 75Z" fill="#d97706"/>
-            <circle cx="40" cy="72" r="4" stroke="#fbbf24" stroke-width="2"/>
-            <path d="M24 88L40 78L56 88V132L40 144L24 132V88Z" fill="url(#lanternGrad)" stroke="#fbbf24" stroke-width="2"/>
-            <path d="M30 92H50V128H30V92Z" fill="#fef08a" fill-opacity="0.75"/>
-            <ellipse cx="40" cy="110" rx="6" ry="12" fill="#ffffff" fill-opacity="0.8"/>
-            <path d="M28 134H52L46 148H34L28 134Z" fill="#b45309"/>
-            <path d="M40 148V158" stroke="#fbbf24" stroke-width="2"/>
-            <circle cx="40" cy="160" r="3" fill="#fbbf24"/>
-            <defs>
-                <linearGradient id="lanternGrad" x1="40" y1="78" x2="40" y2="144" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#f59e0b" stop-opacity="0.3"/>
-                    <stop offset="0.5" stop-color="#fbbf24" stop-opacity="0.6"/>
-                    <stop offset="1" stop-color="#b45309" stop-opacity="0.4"/>
-                </linearGradient>
-            </defs>
-        </svg>
-    </div>
-
-    <div class="fixed top-0 left-4 sm:left-12 md:left-24 z-10 pointer-events-none lantern-left">
-        <svg class="w-10 sm:w-14 md:w-16 h-auto drop-shadow-[0_0_15px_rgba(251,191,36,0.4)]" viewBox="0 0 80 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="40" y1="0" x2="40" y2="55" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.7"/>
-            <path d="M32 55H48L44 65H36L32 55Z" fill="#d97706"/>
-            <circle cx="40" cy="52" r="3.5" stroke="#fbbf24" stroke-width="2"/>
-            <path d="M26 68L40 59L54 68V108L40 118L26 108V68Z" fill="url(#lanternGrad2)" stroke="#fbbf24" stroke-width="2"/>
-            <path d="M32 72H48V104H32V72Z" fill="#fef08a" fill-opacity="0.7"/>
-            <ellipse cx="40" cy="88" rx="5" ry="10" fill="#ffffff" fill-opacity="0.8"/>
-            <path d="M30 110H50L45 122H35L30 110Z" fill="#b45309"/>
-            <path d="M40 122V130" stroke="#fbbf24" stroke-width="2"/>
-            <circle cx="40" cy="132" r="2.5" fill="#fbbf24"/>
-            <defs>
-                <linearGradient id="lanternGrad2" x1="40" y1="59" x2="40" y2="118" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#f59e0b" stop-opacity="0.3"/>
-                    <stop offset="0.5" stop-color="#fbbf24" stop-opacity="0.6"/>
-                    <stop offset="1" stop-color="#b45309" stop-opacity="0.4"/>
-                </linearGradient>
-            </defs>
-        </svg>
-    </div>
-
-    <!-- المحتوى الرئيسي -->
-    <main class="relative z-20 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-
-        <!-- الهلال المضيء -->
-        <div class="moon-glow mb-4">
-            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M74.5 64.5C64.8 70.3 52.3 70.6 42.1 64.7C26.5 55.7 21.1 35.8 30.1 20.2C32.7 15.7 36.3 12 40.5 9.2C24.5 11.4 11.2 23.4 8.2 39.8C3.8 63.7 19.6 86.6 43.5 91C64.4 94.8 84.5 82.6 90.8 62.6C85.9 64.2 80.2 64.9 74.5 64.5Z" fill="url(#moonGrad)"/>
-                <path d="M70 22L72.1 28.4L78.8 28.4L73.4 32.3L75.4 38.7L70 34.8L64.6 38.7L66.6 32.3L61.2 28.4L67.9 28.4L70 22Z" fill="#fef08a"/>
-                <defs>
-                    <linearGradient id="moonGrad" x1="15" y1="15" x2="80" y2="85" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#fef3c7"/>
-                        <stop offset="0.5" stop-color="#fbbf24"/>
-                        <stop offset="1" stop-color="#b45309"/>
-                    </linearGradient>
-                </defs>
-            </svg>
+            <!-- الثواني -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-center">
+                <span id="seconds" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight mb-1 text-amber-200">00</span>
+                <span class="text-amber-300/90 text-xs sm:text-sm font-medium">ثانية</span>
+            </div>
         </div>
 
-        <!-- العنوان الرئيسي -->
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-amber-400/10 border border-amber-400/30 text-amber-200 mb-4 backdrop-blur-md">
-            <span>✨</span>
-            <span>رمضان 1448 هـ &bull; 2027 م</span>
-        </span>
+        <!-- بطاقة الأدعية والعبارات الرمضانية المتجددة -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-2xl mb-8 text-center">
+            <div class="flex items-center justify-center gap-2 text-amber-300 text-xs sm:text-sm font-medium mb-3">
+                <span>🌙</span>
+                <span>همسة رمضانية</span>
+            </div>
+            <p id="ramadan-quote" class="quote-fade text-base sm:text-lg md:text-xl text-slate-100 leading-relaxed font-medium min-h-[3.5rem] flex items-center justify-center">
+                اللهم بلغنا رمضان لا فاقدين ولا مفقودين، وأعنا فيه على الصيام والقيام وصالح الأعمال.
+            </p>
+            <button id="next-quote-btn" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-200 transition-all active:scale-95 cursor-pointer">
+                <span>دعاء أو عبارة أخرى</span>
+                <span>↺</span>
+            </button>
+        </div>
 
-        <h1 id="main-title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-3 text-gold-gradient leading-tight">
-            العد التنازلي لشهر رمضان
-        </h1>
-        <p id="sub-title" class="text-slate-300 text-sm sm:text-base md:text-lg font-normal mb-10 max-w-xl">
-            أيامٌ قليلة تفصلنا عن أعظم شهور السنة.. شهر الخير والبركة والغفران
+        <!-- ملاحظة التاريخ الفلكي -->
+        <p class="text-slate-400/80 text-xs sm:text-sm">
+            التاريخ التقديري لبداية شهر رمضان 1448 هـ: 8 فبراير 2027 م (يخضع للرؤية الشرعية للهلال)
         </p>
 
-        <!-- بطاقات العداد التنازلي -->
-        <div id="countdown-container" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 w-full max-w-3xl mb-10">
-            <!-- الأيام -->
-            <di
+    </main>
+
+    <script>
+        // ========================
+        // 1. إعداد العداد التنازلي
+        // ========================
+        // التاريخ الفلكي التقريبي لبداية رمضان 1448 هـ (8 فبراير 2027)
+        const targetDate = new Date("2027-02-08T00:00:00").getTime();
+
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+
+        let prevValues = { days: null, hours: null, minutes: null, seconds: null };
+
+        function updateElement(el, value, key) {
+            const formatted = String(value).padStart(2, "0");
+            if (prevValues[key] !== formatted) {
+                el.textContent = formatted;
+                el.classList.remove("num-animate");
+                void el.offsetWidth; // إعادة تشغيل الأنيميشن
+                el.classList.add("num-animate");
+                prevValues[key] = formatted;
+            }
+        }
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById("main-title").textContent = "مبارك عليكم الشهر الكريم";
+                document.getElementById("sub-title").textContent = "تقبل الله منا ومنكم الصيام والقيام وصالح الأعمال";
+                document.getElementById("countdown-container").innerHTML = `
+                    <div class="col-span-2 sm:col-span-4 glass-card rounded-3xl p-8 text-center">
+                        <p class="text-2xl sm:text-4xl font-bold text-gold-gradient">🌙 رمضان كريم 1448 هـ 🌙</p>
+                    </div>
+                `;
+                clearInterval(timerInterval);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            updateElement(daysEl, days, "days");
+            updateElement(hoursEl, hours, "hours");
+            updateElement(minutesEl, minutes, "minutes");
+            updateElement(secondsEl, seconds, "seconds");
+        }
+
+        updateCountdown();
+        const timerInterval = setInterval(updateCountdown, 1000);
+
+        // ========================
+        // 2. العبارات والأدعية المتجددة
+        // ========================
+        const quotes = [
+            "اللهم بلغنا رمضان لا فاقدين ولا مفقودين، وأعنا فيه على الصيام والقيام وصالح الأعمال.",
+            "رمضان فرصة جديدة لترتيب القلوب، وتنقية الأرواح، والاقتراب من الله خطوة أصدق.",
+            "اللهم إني أسألك في هذه الأيام المباركة طمأنينة تسكن قلبي، وبركة تملأ عمري، ومغفرة تمحو ذنوبي.",
+            "من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه.",
+            "اللهم سلمنا لرمضان، وسلم رمضان لنا، وتسلمه منا متقبلًا يا أرحم الراحمين.",
+            "تذكّر أن أعظم ما تستقبل به رمضان هو قلب سليم خالٍ من الضغينة، ولسان رطب بذكر الله."
+        ];
+
+        let currentQuoteIndex = 0;
+        const quoteEl = document.getElementById("ramadan-quote");
+        const nextQuoteBtn = document.getElementById("next-quote-btn");
+
+        function showNextQuote() {
+            quoteEl.classList.add("quote-hidden");
+            setTimeout(() => {
+                currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+                quoteEl.textContent = quotes[currentQuoteIndex];
+                quoteEl.classList.remove("quote-hidden");
+            }, 350);
+        }
+
+        nextQuoteBtn.addEventListener("click", showNextQuote);
+        // تغيير العبارة تلقائياً كل 12 ثانية
+        setInterval(showNextQuote, 12000);
+
+        // ========================
+        // 3. كانفاس النجوم والجزيئات الذهبية
+        // ========================
+        const canvas = document.getElementById("bg-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.25 + 0.05);
+                this.speedX = (Math.random() - 0.5) * 0.15;
+                this.opacity = Math.random() * 0.7 + 0.2;
+                this.fadeDir = Math.random() > 0.5 ? 1 : -1;
+                this.isGold = Math.random() > 0.35;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.opacity += this.fadeDir * 0.008;
+
+                if (this.opacity >= 0.9 || this.opacity <= 0.15) {
+                    this.fadeDir *= -1;
+                }
+                if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+                    this.reset();
+                    this.y = canvas.height + 10;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.isGold
+                    ? `rgba(251, 191, 36, ${this.opacity})`
+                    : `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(90, Math.floor((canvas.width * canvas.height) / 14000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p) => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener("resize", () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        resizeCanvas();
+        initParticles();
+        animate();
+    </script>
+</body>
+</html>
