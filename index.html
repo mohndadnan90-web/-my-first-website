@@ -1,361 +1,360 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عداد رمضان المبارك</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-dark: #071627;
-      --bg-mid: #0e2842;
-      --panel-bg: rgba(15, 39, 64, 0.86);
-      --gold: #e5be6b;
-      --gold-bright: #f7df9c;
-      --gold-dim: rgba(229, 190, 107, 0.42);
-      --text: #f5f7fa;
-      --muted: #c8d4e3;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a2b">
+<title>عدّاد رمضان المبارك</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      min-height: 100vh;
-      font-family: "Cairo", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 50% 12%, rgba(229, 190, 107, 0.14), transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(229, 190, 107, 0.12), transparent 50%),
-        linear-gradient(180deg, #061322 0%, #0c233b 52%, #071627 100%);
-      display: flex;
-      justify-content: center;
-      padding: 20px 14px 36px;
-      position: relative;
-      overflow-x: hidden;
-    }
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+  "SF Pro Display", "Segoe UI", sans-serif;
+  background: #061525;
+  color: #f5e5b5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 18px 12px;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.14;
-      background-image:
-        repeating-linear-gradient(45deg, rgba(229, 190, 107, 0.25) 0 1px, transparent 1px 26px),
-        repeating-linear-gradient(-45deg, rgba(229, 190, 107, 0.25) 0 1px, transparent 1px 26px);
-    }
+.app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 850px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #45627a;
+  border-radius: 35px;
+  padding: 30px 22px 25px;
+  text-align: center;
+  background:
+  radial-gradient(circle at 50% 30%, #173b57, transparent 45%),
+  linear-gradient(160deg,#071a30,#0b3047,#071827);
+  box-shadow: 0 0 45px #000b;
+}
 
-    .app {
-      width: 100%;
-      max-width: 460px;
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+.lanterns {
+  display: flex;
+  justify-content: space-around;
+  font-size: 43px;
+  filter: drop-shadow(0 0 12px #e8bd63);
+}
 
-    /* Header Arch */
-    .hero-arch {
-      position: relative;
-      padding: 54px 18px 26px;
-      border-radius: 190px 190px 28px 28px;
-      border: 2px solid var(--gold);
-      background: linear-gradient(180deg, rgba(16, 43, 70, 0.92), rgba(9, 26, 45, 0.95));
-      box-shadow: 0 0 0 4px rgba(229, 190, 107, 0.14), 0 16px 36px rgba(0, 0, 0, 0.45);
-      text-align: center;
-    }
+.moon {
+  font-size: 115px;
+  color: #f1ce7d;
+  text-shadow: 0 0 25px #d8a84e;
+  margin: 15px 0 0;
+  line-height: 1.2;
+}
 
-    .hanging-moon {
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+h1 {
+  font-size: 29px;
+  color: #f5d58e;
+  margin-top: 20px;
+  text-shadow: 0 0 15px #c69b4d66;
+}
 
-    .hanging-moon .line {
-      width: 1.5px;
-      height: 22px;
-      background: linear-gradient(180deg, transparent, var(--gold));
-    }
+.subtitle {
+  font-size: 20px;
+  color: #e5d3a8;
+  margin-top: 10px;
+}
 
-    .title {
-      font-family: "Amiri", serif;
-      font-size: clamp(2rem, 7vw, 2.75rem);
-      line-height: 1.25;
-      color: var(--gold-bright);
-      text-shadow: 0 2px 14px rgba(229, 190, 107, 0.35);
-      margin-top: 22px;
-    }
+.timer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin: 42px auto 32px;
+  max-width: 340px;
+}
 
-    /* Countdown Card */
-    .card {
-      position: relative;
-      background: var(--panel-bg);
-      border: 1.5px solid var(--gold-dim);
-      border-radius: 26px;
-      padding: 20px 16px;
-      box-shadow: inset 0 0 24px rgba(229, 190, 107, 0.08), 0 12px 28px rgba(0, 0, 0, 0.35);
-      text-align: center;
-    }
+.circle {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 5px solid #b99c60;
+  outline: 2px solid #5a788b;
+  outline-offset: 5px;
+  background: radial-gradient(circle,#183b51,#10283c);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 20px #e8c66a30;
+}
 
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 14px;
-    }
+.number {
+  font-size: 53px;
+  font-weight: bold;
+  color: #fff4d4;
+  line-height: 1.3;
+}
 
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
+.unit {
+  font-size: 18px;
+  color: #dfd0aa;
+}
 
-    .time-box {
-      background: linear-gradient(180deg, rgba(25, 58, 92, 0.85), rgba(10, 26, 44, 0.95));
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      padding: 12px 4px 10px;
-      box-shadow: 0 0 14px rgba(229, 190, 107, 0.14);
-    }
+.progress-area {
+  margin-top: 30px;
+}
 
-    .time-num {
-      font-size: clamp(1.45rem, 5.5vw, 2rem);
-      font-weight: 800;
-      color: var(--gold-bright);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #d4dce2;
+  margin-bottom: 12px;
+}
 
-    .time-label {
-      margin-top: 4px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-    }
+.progress {
+  height: 13px;
+  border-radius: 20px;
+  background: #17354b;
+  border: 1px solid #66839a;
+  overflow: hidden;
+}
 
-    .card-sub {
-      margin-top: 14px;
-      font-size: 0.98rem;
-      color: var(--muted);
-    }
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,#d6aa54,#fff0ae);
+  border-radius: 20px;
+  box-shadow: 0 0 15px #eac36c;
+  transition: width 1s;
+}
 
-    /* Whisper Card */
-    .whisper-card {
-      padding: 24px 18px;
-    }
+.btn {
+  width: 100%;
+  padding: 17px;
+  margin-top: 24px;
+  border-radius: 17px;
+  border: 1px solid #607d91;
+  background: linear-gradient(120deg,#17344b,#1b4056);
+  color: #fff3d4;
+  font-size: 21px;
+  cursor: pointer;
+}
 
-    .corner {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      border-color: var(--gold);
-      opacity: 0.7;
-      pointer-events: none;
-    }
-    .corner.tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 12px; }
-    .corner.tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 12px; }
-    .corner.bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 12px; }
-    .corner.br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 12px; }
+.btn:active {
+  transform: scale(.97);
+}
 
-    .moon-icon {
-      display: inline-flex;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 0 10px rgba(229, 190, 107, 0.45));
-    }
+.dua {
+  display: none;
+  padding: 17px;
+  margin-top: 14px;
+  background: #112d43;
+  border: 1px solid #c5a45e;
+  border-radius: 15px;
+  line-height: 2;
+  font-size: 17px;
+  color: #f5dfaa;
+}
 
-    .whisper-heading {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--gold-bright);
-      margin-bottom: 10px;
-    }
+.notification {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px;
+  margin-top: 18px;
+  background: #19364b;
+  border: 1px solid #526f83;
+  border-radius: 17px;
+  font-size: 18px;
+  color: white;
+}
 
-    .whisper-text {
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: var(--text);
-      min-height: 3.6em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
+.switch {
+  width: 55px;
+  height: 30px;
+  border-radius: 30px;
+  background: #687c8a;
+  position: relative;
+  cursor: pointer;
+  transition: .3s;
+}
 
-    .btn-quote {
-      appearance: none;
-      border: 1.5px solid var(--gold);
-      border-radius: 999px;
-      padding: 10px 26px;
-      font-family: "Cairo", sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      background: linear-gradient(180deg, rgba(229, 190, 107, 0.22), rgba(229, 190, 107, 0.08));
-      box-shadow: 0 0 18px rgba(229, 190, 107, 0.22);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
+.switch:after {
+  content: "";
+  position: absolute;
+  height: 23px;
+  width: 23px;
+  background: white;
+  border-radius: 50%;
+  top: 3px;
+  right: 3px;
+  transition: .3s;
+}
 
-    .btn-quote:hover {
-      background: linear-gradient(180deg, rgba(229, 190, 107, 0.34), rgba(229, 190, 107, 0.14));
-    }
+.switch.active {
+  background: #d7b36b;
+  box-shadow: 0 0 15px #e5c36f;
+}
 
-    .btn-quote:active {
-      transform: scale(0.97);
-    }
+.switch.active:after {
+  right: 29px;
+}
 
-    /* Date Footer */
-    .date-box {
-      background: var(--panel-bg);
-      border: 1.5px solid var(--gold-dim);
-      border-radius: 18px;
-      padding: 14px 16px;
-      text-align: center;
-      font-size: 0.96rem;
-      color: var(--text);
-      line-height: 1.6;
-    }
+.footer {
+  margin-top: 35px;
+  font-size: 18px;
+  color: #e7ce91;
+}
 
-    .footer-ornament {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding-top: 4px;
-      opacity: 0.92;
-    }
-  </style>
+@media(max-width:360px) {
+  .number {font-size:43px;}
+  h1 {font-size:25px;}
+  .app {padding:25px 16px;}
+}
+</style>
 </head>
+
 <body>
-  <main class="app">
-    <section class="hero-arch">
-      <div class="hanging-moon" aria-hidden="true">
-        <span class="line"></span>
-        <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
-          <path d="M41 11A21 21 0 1 0 53 43 17 17 0 1 1 41 11Z" fill="#f7df9c" stroke="#e5be6b" stroke-width="2" />
-        </svg>
-      </div>
-      <h1 class="title">عَدَاد رَمَضَانُ الْمُبَارَك</h1>
-    </section>
 
-    <section class="card" aria-label="العد التنازلي لرمضان">
-      <div class="card-title">المتبقي على رمضان</div>
-      <div class="countdown-grid">
-        <div class="time-box">
-          <div class="time-num" id="days">46</div>
-          <div class="time-label">يوم</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="hours">05</div>
-          <div class="time-label">ساعة</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="minutes">23</div>
-          <div class="time-label">دقيقة</div>
-        </div>
-        <div class="time-box">
-          <div class="time-num" id="seconds">32</div>
-          <div class="time-label">ثانية</div>
-        </div>
-      </div>
-      <div class="card-sub">المتبقي على شهر رمضان المبارك</div>
-    </section>
+<div class="app">
 
-    <section class="card whisper-card" aria-label="همسة رمضانية">
-      <span class="corner tl" aria-hidden="true"></span>
-      <span class="corner tr" aria-hidden="true"></span>
-      <span class="corner bl" aria-hidden="true"></span>
-      <span class="corner br" aria-hidden="true"></span>
+  <div class="lanterns">
+    <span>🏮</span>
+    <span>✨</span>
+    <span>🏮</span>
+  </div>
 
-      <div class="moon-icon" aria-hidden="true">
-        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
-          <path d="M42 10A22 22 0 1 0 54 44 18 18 0 1 1 42 10Z" fill="#f7df9c" stroke="#e5be6b" stroke-width="2" />
-        </svg>
-      </div>
-      <h2 class="whisper-heading">همسة رمضانية</h2>
-      <p class="whisper-text" id="whisperText">
-        رمضان فرصة جديدة لترتيب القلوب، وتنقية الأرواح، والاقتراب من الله خطوة أصدق.
-      </p>
-      <button class="btn-quote" id="nextWhisperBtn" type="button">
-        <span>↻</span>
-        <span>دعاء أو عبارة أخرى</span>
-      </button>
-    </section>
+  <div class="moon">☪</div>
 
-    <section class="date-box">
-      التاريخ التقديري لبداية شهر رمضان 1448 هـ: 8 فبراير 2027 م (يخضع للرؤية الشرعية للهلال)
-    </section>
+  <h1>عدّاد رمضان المبارك</h1>
+  <p class="subtitle">باقي على الشهر الفضيل</p>
 
-    <div class="footer-ornament" aria-hidden="true">
-      <svg width="260" height="44" viewBox="0 0 260 44" fill="none">
-        <line x1="12" y1="24" x2="108" y2="24" stroke="#e5be6b" stroke-width="1.5" />
-        <path d="M138 11A13 13 0 1 0 146 31 10.5 10.5 0 1 1 138 11Z" fill="#f7df9c" />
-        <line x1="154" y1="24" x2="248" y2="24" stroke="#e5be6b" stroke-width="1.5" />
-        <circle cx="122" cy="24" r="3" fill="#f7df9c" />
-      </svg>
+  <div class="timer">
+
+    <div class="circle">
+      <div class="number" id="days">47</div>
+      <div class="unit">أيام</div>
     </div>
-  </main>
 
-  <script>
-    (function () {
-      const whispers = [
-        "رمضان فرصة جديدة لترتيب القلوب، وتنقية الأرواح، والاقتراب من الله خطوة أصدق.",
-        "اللهم بلغنا رمضان لا فاقدين ولا مفقودين، وأعنا فيه على الصيام والقيام وصالح الأعمال.",
-        "في كل ليلة من ليالي رمضان دعوة مستجابة، فاملأ قلبك يقيناً وأكثر من الاستغفار.",
-        "ابدأ من اليوم بتهيئة نفسك؛ فالمتسابقون إلى الله يجهزون زادهم قبل الهلال."
-      ];
+    <div class="circle">
+      <div class="number" id="hours">00</div>
+      <div class="unit">ساعات</div>
+    </div>
 
-      let whisperIndex = 0;
-      const whisperEl = document.getElementById("whisperText");
-      const btnEl = document.getElementById("nextWhisperBtn");
+    <div class="circle">
+      <div class="number" id="minutes">00</div>
+      <div class="unit">دقائق</div>
+    </div>
 
-      btnEl.addEventListener("click", () => {
-        whisperIndex = (whisperIndex + 1) % whispers.length;
-        whisperEl.textContent = whispers[whisperIndex];
-      });
+    <div class="circle">
+      <div class="number" id="seconds">00</div>
+      <div class="unit">ثواني</div>
+    </div>
 
-      // Target matching the exact remaining duration shown in the screenshot (46d 05h 23m 32s)
-      const initialRemainingMs = (((46 * 24 + 5) * 60 + 23) * 60 + 32) * 1000;
-      const targetTime = Date.now() + initialRemainingMs;
+  </div>
 
-      const daysEl = document.getElementById("days");
-      const hoursEl = document.getElementById("hours");
-      const minutesEl = document.getElementById("minutes");
-      const secondsEl = document.getElementById("seconds");
+  <div class="progress-area">
+    <div class="progress-info">
+      <span id="remaining">الأيام المتبقية: 47 يوماً</span>
+      <span>رمضان 1448 هـ</span>
+    </div>
 
-      const pad2 = (n) => String(Math.max(0, n)).padStart(2, "0");
+    <div class="progress">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+  </div>
 
-      function updateCountdown() {
-        const diff = Math.max(0, targetTime - Date.now());
-        const totalSeconds = Math.floor(diff / 1000);
+  <button class="btn" onclick="showDua()">
+    ❀ دعاء اليوم ❀
+  </button>
 
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
+  <div class="dua" id="dua"></div>
 
-        daysEl.textContent = pad2(days);
-        hoursEl.textContent = pad2(hours);
-        minutesEl.textContent = pad2(minutes);
-        secondsEl.textContent = pad2(seconds);
-      }
+  <div class="notification">
+    <span>تنبيهات السحور والإفطار</span>
+    <div class="switch" id="switch"
+         onclick="toggleNotification()"></div>
+  </div>
 
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-    })();
-  </script>
+  <div class="footer">
+    ✧ تقبل الله منا ومنكم ✧
+  </div>
+
+</div>
+
+<script>
+
+// العد التنازلي يبدأ من 47 يوماً
+const start = Date.now();
+const ramadan = start + 47 * 24 * 60 * 60 * 1000;
+
+function updateTimer() {
+  const now = Date.now();
+  let diff = Math.max(0, ramadan - now);
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+  const minutes = Math.floor(diff / 60000) % 60;
+  const seconds = Math.floor(diff / 1000) % 60;
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+
+  document.getElementById("remaining").textContent =
+    "الأيام المتبقية: " + days + " يوماً";
+
+  const percent = Math.min(100,
+    ((now - start) / (ramadan - start)) * 100);
+
+  document.getElementById("bar").style.width =
+    percent + "%";
+
+  if (diff <= 0) {
+    document.querySelector("h1").textContent =
+      "رمضان المبارك 🌙";
+    document.querySelector(".subtitle").textContent =
+      "رمضان كريم، تقبل الله طاعتكم";
+  }
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+
+const duas = [
+ "اللهم بلغنا رمضان وأعنا فيه على الصيام والقيام.",
+ "اللهم اغفر لنا وارحمنا وتقبل منا صالح الأعمال.",
+ "اللهم اجعل أيامنا عامرة بذكرك وشكرك وحسن عبادتك.",
+ "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.",
+ "اللهم ارزقنا الإخلاص والقبول وحسن الخاتمة."
+];
+
+let duaIndex = 0;
+
+function showDua() {
+  const box = document.getElementById("dua");
+  box.style.display = "block";
+  box.textContent = duas[duaIndex];
+  duaIndex = (duaIndex + 1) % duas.length;
+}
+
+function toggleNotification() {
+  const sw = document.getElementById("switch");
+  sw.classList.toggle("active");
+
+  if (sw.classList.contains("active")) {
+    if ("Notification" in window &&
+        Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+  }
+}
+
+</script>
+
 </body>
 </html>
