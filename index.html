@@ -1,316 +1,223 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محاكي القيادة في تعز 3D</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101923;color:white;font-family:Arial}
-header{padding:12px;background:#172838;text-align:center}
-h2{font-size:19px;margin:5px}
-#map{height:32vh}
-#game{height:43vh;display:block;width:100%;background:#8ac5ed}
-.controls{display:flex;justify-content:center;gap:9px;padding:12px;flex-wrap:wrap}
-button{background:#159b80;color:white;border:0;border-radius:10px;padding:13px;font-weight:bold}
-#status{padding:10px;font-size:13px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>العد التنازلي لشهر رمضان المبارك</title>
+    <!-- تحميل Tailwind CSS للتنسيق السريع والمتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Tajawal كبديل أنيق جداً لخط الآيفون على أجهزة الأندرويد والويندوز -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعداد خط الآيفون الأساسي مع البديل الأنيق */
+        :root {
+            --gold-glow: rgba(251, 191, 36, 0.5);
+            --gold-primary: #fbbf24;
+            --gold-light: #fef3c7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Arabic", "Tajawal", sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* خلفية الكانفاس للنجوم والجزيئات الذهبية */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* التصميم الزجاجي الفاخر (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(251, 191, 36, 0.4);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 20px rgba(251, 191, 36, 0.15);
+        }
+
+        /* تأرجح الفوانيس المعلقة */
+        @keyframes sway-left {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes sway-right {
+            0%, 100% { transform: rotate(5deg); }
+            50% { transform: rotate(-4deg); }
+        }
+
+        .lantern-left {
+            transform-origin: top center;
+            animation: sway-left 5s ease-in-out infinite;
+        }
+
+        .lantern-right {
+            transform-origin: top center;
+            animation: sway-right 6s ease-in-out infinite;
+        }
+
+        /* توهج الهلال الناعم */
+        @keyframes moon-pulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.45));
+                transform: translateY(0px);
+            }
+            50% {
+                filter: drop-shadow(0 0 32px rgba(251, 191, 36, 0.75));
+                transform: translateY(-6px);
+            }
+        }
+        .moon-glow {
+            animation: moon-pulse 4.5s ease-in-out infinite;
+        }
+
+        /* حركة لطيفة عند تغير الأرقام */
+        @keyframes number-pop {
+            0% { transform: scale(1.12); opacity: 0.7; color: #fef08a; }
+            100% { transform: scale(1); opacity: 1; color: #ffffff; }
+        }
+
+        .num-animate {
+            animation: number-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* تأثير تلاشي العبارة عند تغييرها */
+        .quote-fade {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .quote-hidden {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        /* توهج ذهبي للنص الرئيسي */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fffbeb 0%, #fcd34d 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* زينة خطوط ذهبية خفيفة في الخلفية */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+    </style>
 </head>
-<body>
-<header>
-<h2>🚘 محاكي القيادة في مدينة تعز</h2>
-<div>شارع الزنقل ← شارع جمال ← جولة المسبح</div>
-</header>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-10 selection:bg-amber-400/30 selection:text-amber-100">
 
-<div id="map"></div>
-<canvas id="game"></canvas>
+    <!-- هالات إضاءة ليلية ناعمة -->
+    <div class="ambient-orb w-72 h-72 bg-purple-600/40 -top-10 -right-10"></div>
+    <div class="ambient-orb w-80 h-80 bg-amber-500/20 bottom-0 -left-16"></div>
 
-<div id="status">اضغط تحميل الطريق لبدء المحاكاة.</div>
+    <!-- كانفاس النجوم والجزيئات الذهبية المتحركة -->
+    <canvas id="bg-canvas"></canvas>
 
-<div class="controls">
-<button onclick="loadRoute()">تحميل الطريق</button>
-<button id="gas">دعس البنزين</button>
-<button id="brake">فرامل</button>
-<button id="left">يسار</button>
-<button id="right">يمين</button>
-<button onclick="toggleNight()">ليل / نهار</button>
-</div>
+    <!-- فوانيس رمضانية معلقة تتأرجح برفق -->
+    <div class="fixed top-0 right-4 sm:right-12 md:right-24 z-10 pointer-events-none lantern-right">
+        <svg class="w-12 sm:w-16 md:w-20 h-auto drop-shadow-[0_0_15px_rgba(251,191,36,0.4)]" viewBox="0 0 80 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="0" x2="40" y2="75" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.7"/>
+            <path d="M32 75H48L44 85H36L32 75Z" fill="#d97706"/>
+            <circle cx="40" cy="72" r="4" stroke="#fbbf24" stroke-width="2"/>
+            <path d="M24 88L40 78L56 88V132L40 144L24 132V88Z" fill="url(#lanternGrad)" stroke="#fbbf24" stroke-width="2"/>
+            <path d="M30 92H50V128H30V92Z" fill="#fef08a" fill-opacity="0.75"/>
+            <ellipse cx="40" cy="110" rx="6" ry="12" fill="#ffffff" fill-opacity="0.8"/>
+            <path d="M28 134H52L46 148H34L28 134Z" fill="#b45309"/>
+            <path d="M40 148V158" stroke="#fbbf24" stroke-width="2"/>
+            <circle cx="40" cy="160" r="3" fill="#fbbf24"/>
+            <defs>
+                <linearGradient id="lanternGrad" x1="40" y1="78" x2="40" y2="144" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#f59e0b" stop-opacity="0.3"/>
+                    <stop offset="0.5" stop-color="#fbbf24" stop-opacity="0.6"/>
+                    <stop offset="1" stop-color="#b45309" stop-opacity="0.4"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+    <div class="fixed top-0 left-4 sm:left-12 md:left-24 z-10 pointer-events-none lantern-left">
+        <svg class="w-10 sm:w-14 md:w-16 h-auto drop-shadow-[0_0_15px_rgba(251,191,36,0.4)]" viewBox="0 0 80 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="0" x2="40" y2="55" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.7"/>
+            <path d="M32 55H48L44 65H36L32 55Z" fill="#d97706"/>
+            <circle cx="40" cy="52" r="3.5" stroke="#fbbf24" stroke-width="2"/>
+            <path d="M26 68L40 59L54 68V108L40 118L26 108V68Z" fill="url(#lanternGrad2)" stroke="#fbbf24" stroke-width="2"/>
+            <path d="M32 72H48V104H32V72Z" fill="#fef08a" fill-opacity="0.7"/>
+            <ellipse cx="40" cy="88" rx="5" ry="10" fill="#ffffff" fill-opacity="0.8"/>
+            <path d="M30 110H50L45 122H35L30 110Z" fill="#b45309"/>
+            <path d="M40 122V130" stroke="#fbbf24" stroke-width="2"/>
+            <circle cx="40" cy="132" r="2.5" fill="#fbbf24"/>
+            <defs>
+                <linearGradient id="lanternGrad2" x1="40" y1="59" x2="40" y2="118" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#f59e0b" stop-opacity="0.3"/>
+                    <stop offset="0.5" stop-color="#fbbf24" stop-opacity="0.6"/>
+                    <stop offset="1" stop-color="#b45309" stop-opacity="0.4"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
 
-<script>
-const statusBox=document.getElementById("status");
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-20 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
 
-const map=L.map("map").setView([13.5795,44.0208],14);
+        <!-- الهلال المضيء -->
+        <div class="moon-glow mb-4">
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M74.5 64.5C64.8 70.3 52.3 70.6 42.1 64.7C26.5 55.7 21.1 35.8 30.1 20.2C32.7 15.7 36.3 12 40.5 9.2C24.5 11.4 11.2 23.4 8.2 39.8C3.8 63.7 19.6 86.6 43.5 91C64.4 94.8 84.5 82.6 90.8 62.6C85.9 64.2 80.2 64.9 74.5 64.5Z" fill="url(#moonGrad)"/>
+                <path d="M70 22L72.1 28.4L78.8 28.4L73.4 32.3L75.4 38.7L70 34.8L64.6 38.7L66.6 32.3L61.2 28.4L67.9 28.4L70 22Z" fill="#fef08a"/>
+                <defs>
+                    <linearGradient id="moonGrad" x1="15" y1="15" x2="80" y2="85" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#fef3c7"/>
+                        <stop offset="0.5" stop-color="#fbbf24"/>
+                        <stop offset="1" stop-color="#b45309"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
 
-L.tileLayer(
-"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-{attribution:"© OpenStreetMap contributors"}
-).addTo(map);
+        <!-- العنوان الرئيسي -->
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-amber-400/10 border border-amber-400/30 text-amber-200 mb-4 backdrop-blur-md">
+            <span>✨</span>
+            <span>رمضان 1448 هـ &bull; 2027 م</span>
+        </span>
 
-let route=[];
-let progress=0;
-let speed=0;
-let night=false;
-let gas=false;
-let brake=false;
-let left=false;
-let right=false;
+        <h1 id="main-title" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-3 text-gold-gradient leading-tight">
+            العد التنازلي لشهر رمضان
+        </h1>
+        <p id="sub-title" class="text-slate-300 text-sm sm:text-base md:text-lg font-normal mb-10 max-w-xl">
+            أيامٌ قليلة تفصلنا عن أعظم شهور السنة.. شهر الخير والبركة والغفران
+        </p>
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x91c9ed);
-
-const camera=new THREE.PerspectiveCamera(
-65,innerWidth/(innerHeight*.43),0.1,500
-);
-
-const renderer=new THREE.WebGLRenderer({
-canvas:document.getElementById("game"),
-antialias:true
-});
-
-renderer.setSize(innerWidth,innerHeight*.43);
-
-scene.add(new THREE.HemisphereLight(0xffffff,0x455344,2));
-
-const sunlight=new THREE.DirectionalLight(0xffffff,2);
-sunlight.position.set(-20,40,20);
-scene.add(sunlight);
-
-const ground=new THREE.Mesh(
-new THREE.PlaneGeometry(500,500),
-new THREE.MeshLambertMaterial({color:0x71845e})
-);
-ground.rotation.x=-Math.PI/2;
-ground.position.y=-0.2;
-scene.add(ground);
-
-// الطريق
-const road=new THREE.Mesh(
-new THREE.BoxGeometry(9,0.15,500),
-new THREE.MeshStandardMaterial({color:0x343b43})
-);
-road.position.set(0,0,-180);
-scene.add(road);
-
-// خطوط الطريق
-for(let z=0;z>-400;z-=12){
-const line=new THREE.Mesh(
-new THREE.BoxGeometry(.15,.03,5),
-new THREE.MeshBasicMaterial({color:0xffffff})
-);
-line.position.set(0,.1,z);
-scene.add(line);
-}
-
-// السيارة
-const car=new THREE.Group();
-scene.add(car);
-
-const body=new THREE.Mesh(
-new THREE.BoxGeometry(2,.8,4),
-new THREE.MeshStandardMaterial({
-color:0x168bd0,metalness:.3,roughness:.4
-})
-);
-body.position.y=.9;
-car.add(body);
-
-const cabin=new THREE.Mesh(
-new THREE.BoxGeometry(1.5,.7,1.8),
-new THREE.MeshStandardMaterial({color:0x17334b})
-);
-cabin.position.set(0,1.55,-.2);
-car.add(cabin);
-
-// العجلات
-for(let x of [-1,1]){
-for(let z of [-1.3,1.3]){
-const wheel=new THREE.Mesh(
-new THREE.CylinderGeometry(.38,.38,.2,16),
-new THREE.MeshStandardMaterial({color:0x111111})
-);
-wheel.rotation.z=Math.PI/2;
-wheel.position.set(x,.45,z);
-car.add(wheel);
-}
-}
-
-// المباني
-for(let i=0;i<35;i++){
-for(let side of [-1,1]){
-const h=5+Math.random()*12;
-const building=new THREE.Mesh(
-new THREE.BoxGeometry(5,h,7),
-new THREE.MeshStandardMaterial({
-color:[0xc5b59b,0xb7a58c,0xd2c4aa][i%3]
-})
-);
-building.position.set(side*(10+Math.random()*4),h/2,-i*12-10);
-scene.add(building);
-}
-}
-
-// سيارات المرور
-const traffic=[];
-for(let i=0;i<7;i++){
-const t=new THREE.Mesh(
-new THREE.BoxGeometry(1.8,.8,3.5),
-new THREE.MeshStandardMaterial({color:0xc34d3d})
-);
-t.position.set(i%2?4:-4,.8,-i*25-20);
-scene.add(t);
-traffic.push(t);
-}
-
-// أشخاص للمحاكاة
-const people=[];
-for(let i=0;i<10;i++){
-const p=new THREE.Mesh(
-new THREE.CapsuleGeometry(.25,.8,4,8),
-new THREE.MeshStandardMaterial({color:0x8b6545})
-);
-p.position.set(i%2?6:-6,.8,-i*15-10);
-scene.add(p);
-people.push(p);
-}
-
-// تحميل الطريق الحقيقي
-async function getLocation(name){
-const url="https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+
-encodeURIComponent(name+", Taiz, Yemen");
-
-const response=await fetch(url);
-const data=await response.json();
-
-if(!data.length)throw new Error("لم يتم العثور على "+name);
-
-return [Number(data[0].lon),Number(data[0].lat)];
-}
-
-async function loadRoute(){
-statusBox.textContent="جارٍ البحث عن الطريق الحقيقي...";
-
-try{
-const a=await getLocation("شارع الزنقل");
-const b=await getLocation("شارع جمال");
-const c=await getLocation("جولة المسبح");
-
-const url=
-"https://router.project-osrm.org/route/v1/driving/"+
-[a,b,c].map(x=>x.join(",")).join(";")+
-"?overview=full&geometries=geojson";
-
-const response=await fetch(url);
-const data=await response.json();
-
-if(data.code!=="Ok")throw new Error("تعذر إيجاد الطريق");
-
-const coordinates=data.routes[0].geometry.coordinates;
-
-if(window.routeLine)map.removeLayer(window.routeLine);
-
-window.routeLine=L.polyline(
-coordinates.map(p=>[p[1],p[0]]),
-{color:"#00aaff",weight:6}
-).addTo(map);
-
-map.fitBounds(window.routeLine.getBounds());
-
-route=coordinates;
-progress=0;
-
-statusBox.textContent=
-"تم تحميل الطريق! المسافة: "+
-(data.routes[0].distance/1000).toFixed(2)+" كم";
-
-}catch(error){
-statusBox.textContent=
-"تعذر تحميل الطريق: "+error.message+
-". تأكد من الإنترنت.";
-}
-}
-
-// التحكم
-function hold(id,callback){
-const el=document.getElementById(id);
-el.onpointerdown=e=>{e.preventDefault();callback(true)};
-el.onpointerup=()=>callback(false);
-el.onpointerleave=()=>callback(false);
-el.onpointercancel=()=>callback(false);
-}
-
-hold("gas",v=>gas=v);
-hold("brake",v=>brake=v);
-hold("left",v=>left=v);
-hold("right",v=>right=v);
-
-// الليل والنهار
-function toggleNight(){
-night=!night;
-scene.background=new THREE.Color(
-night?0x071326:0x91c9ed
-);
-sunlight.intensity=night?.25:2;
-}
-
-// تحريك السيارة
-function animate(){
-requestAnimationFrame(animate);
-
-if(gas)speed+=.003;
-if(brake)speed-=.006;
-if(!gas)speed-=.001;
-
-speed=Math.max(0,Math.min(.7,speed));
-
-if(route.length>1){
-progress+=speed*.00004;
-progress=Math.min(progress,1);
-}
-
-car.position.z=-progress*350;
-
-if(left)car.rotation.y=.25;
-else if(right)car.rotation.y=-.25;
-else car.rotation.y*=.9;
-
-camera.position.set(
-car.position.x+Math.sin(car.rotation.y)*8,
-6,
-car.position.z+12
-);
-
-camera.lookAt(
-car.position.x,
-1,
-car.position.z-8
-);
-
-traffic.forEach(t=>{
-t.position.z+=.08+speed*.2;
-if(t.position.z>10)t.position.z=-400;
-});
-
-people.forEach(p=>{
-p.position.z+=.02;
-if(p.position.z>10)p.position.z=-300;
-});
-
-renderer.render(scene,camera);
-}
-
-camera.position.set(0,6,12);
-camera.lookAt(0,0,-10);
-animate();
-
-window.addEventListener("resize",()=>{
-renderer.setSize(innerWidth,innerHeight*.43);
-camera.aspect=innerWidth/(innerHeight*.43);
-camera.updateProjectionMatrix();
-});
-</script>
-</body>
-</html>
+        <!-- بطاقات العداد التنازلي -->
+        <div id="countdown-container" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 w-full max-w-3xl mb-10">
+            <!-- الأيام -->
+            <di
