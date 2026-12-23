@@ -2,124 +2,315 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>نور - تطبيقك الإسلامي</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكي القيادة في تعز 3D</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:"Cairo",sans-serif}
-body{background:#020a08;color:#fff;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(circle at 50% 20%,#0a3d2e,#020a08 72%)}
-.bg span{position:absolute;top:12%;right:5%;font:30px "Amiri Quran";color:#ffd77a20;animation:float 18s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(55vh) translateX(-20px)}100%{transform:translateY(0)}}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-.hero h1{font-size:clamp(42px,10vw,62px);line-height:1.3;font-weight:900}
-.hero h1 b{color:#ffd77a}
-.hero p{color:#c8ddd2;margin-top:12px}
-.quran{font:28px "Amiri Quran";color:#ffe9b0;margin:24px 0}
-.btn,.bigbtn{background:#087cf0;color:white;border:0;border-radius:100px;padding:15px 36px;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px #007aff55}
-#panel{display:none;max-width:1100px;margin:auto;padding:22px 16px 60px}
-#panel.show{display:block}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
-.panel-head button,.back{background:#e9eee9;color:#17231e;border:0;border-radius:30px;padding:10px 16px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.card{background:linear-gradient(145deg,#ffffff20,#ffffff09);border:1px solid #ffffff26;border-radius:22px;padding:20px;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#ffd77a}
-.card .ico{font-size:34px}.card h3{font-size:18px;margin:8px 0}.card p{font-size:13px;color:#c8ddd2}
-.card strong{display:block;color:#70b5ff;margin-top:12px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:flex-end;justify-content:center}
-.modal.open{display:flex}
-.sheet{background:#f7f7f5;color:#15221c;width:100%;max-width:820px;max-height:94vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 18px 45px}
-.close{float:left;background:#15221c;color:#fff;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer}
-.sheet h2{margin:8px 0 14px;padding-top:4px}
-.sheet p{line-height:1.9}
-.zekr{background:#fff;border:1px solid #e8e8e8;border-radius:15px;padding:14px;margin:10px 0;line-height:2}
-.zekr b{color:#075b3d}
-.ayah{font:25px/2.2 "Amiri Quran";text-align:justify;background:#fff;border-radius:16px;padding:18px;margin:12px 0}
-.bigbtn{width:100%;border-radius:14px;margin:8px 0;padding:13px;font-size:16px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:12px;margin:8px 0;font-size:16px;background:white;color:#17231e}
-.surah-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:12px}
-.surah{background:white;border:1px solid #e6e9e6;border-radius:13px;padding:12px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;text-align:right}
-.surah small{color:#66736c}
-.back{margin:0 0 12px}
-.counter{font-size:68px;text-align:center;font-weight:900;color:#075b3d;margin:18px}
-.center{text-align:center}
-.loading{text-align:center;padding:25px;color:#486157}
-a{color:#087cf0}
-@media(max-width:500px){.sheet{padding:18px 13px 35px}.ayah{font-size:22px}.grid{grid-template-columns:1fr 1fr}.card{padding:15px}.card h3{font-size:15px}}
+*{box-sizing:border-box}
+body{margin:0;background:#101923;color:white;font-family:Arial}
+header{padding:12px;background:#172838;text-align:center}
+h2{font-size:19px;margin:5px}
+#map{height:32vh}
+#game{height:43vh;display:block;width:100%;background:#8ac5ed}
+.controls{display:flex;justify-content:center;gap:9px;padding:12px;flex-wrap:wrap}
+button{background:#159b80;color:white;border:0;border-radius:10px;padding:13px;font-weight:bold}
+#status{padding:10px;font-size:13px}
 </style>
 </head>
 <body>
-<div class="bg"><span>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</span></div>
-
-<header class="hero" id="hero">
-  <h1>نُــور<br><b>قلبك يطمئن هنا</b></h1>
-  <p>مساحة للقرآن والأذكار والعبادات</p>
-  <div class="quran">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</div>
-  <button class="btn" onclick="showPanel()">استكشف 🔵</button>
+<header>
+<h2>🚘 محاكي القيادة في مدينة تعز</h2>
+<div>شارع الزنقل ← شارع جمال ← جولة المسبح</div>
 </header>
 
-<main id="panel">
-  <div class="panel-head"><h2>📚 أقسام نور</h2><button onclick="hidePanel()">✕ إغلاق</button></div>
-  <div class="grid" id="grid"></div>
-</main>
+<div id="map"></div>
+<canvas id="game"></canvas>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <section class="sheet"><button class="close" onclick="closeModal()">✕</button><div id="content"></div></section>
+<div id="status">اضغط تحميل الطريق لبدء المحاكاة.</div>
+
+<div class="controls">
+<button onclick="loadRoute()">تحميل الطريق</button>
+<button id="gas">دعس البنزين</button>
+<button id="brake">فرامل</button>
+<button id="left">يسار</button>
+<button id="right">يمين</button>
+<button onclick="toggleNight()">ليل / نهار</button>
 </div>
 
-<script>
-const sections=[
- {id:1,title:"أذكار المساء + سورة الملك",desc:"أذكار المساء وقراءة سورة الملك",icon:"🌙"},
- {id:2,title:"أذكار الصباح",desc:"أذكار بداية اليوم",icon:"☀️"},
- {id:3,title:"القرآن والتفسير والقارئ",desc:"قائمة السور وتحميل الآيات",icon:"📖"},
- {id:4,title:"مواقيت الصلاة",desc:"اختر المدينة واعرض المواقيت",icon:"🕌"},
- {id:5,title:"الاستغفار - المسبحة",desc:"عداد تسبيح تفاعلي",icon:"📿"},
- {id:6,title:"أذكار الجمعة",desc:"أذكار وأعمال يوم الجمعة",icon:"🕋"},
- {id:7,title:"الوضوء والغسل",desc:"خطوات مبسطة للتعلم",icon:"💧"},
- {id:8,title:"الأدعية",desc:"أدعية مأثورة ومتنوعة",icon:"🤲"},
- {id:9,title:"الحج والعمرة",desc:"معلومات عن المناسك",icon:"🕋"},
- {id:10,title:"شعر وحكم",desc:"مختارات قصيرة",icon:"✍️"},
- {id:11,title:"تأمل الرؤى",desc:"معلومات عامة وليست فتوى",icon:"🌙"},
- {id:12,title:"أحاديث نبوية",desc:"أحاديث مختارة مع التنبيه للمصدر",icon:"📜"},
- {id:13,title:"قصص إسلامية",desc:"قصص وعبر مختصرة",icon:"📚"},
- {id:14,title:"الزكاة والصيام",desc:"تعريفات وأحكام أساسية",icon:"⚖️"}
-];
-const surahs=[
-"الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"
-];
-const grid=document.getElementById("grid");
-sections.forEach(s=>{
- const card=document.createElement("article");
- card.className="card";
- card.innerHTML=`<div class="ico">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p><strong>افتح القسم ←</strong>`;
- card.addEventListener("click",()=>openSec(s.id));
- grid.appendChild(card);
-});
-function showPanel(){document.getElementById("hero").style.display="none";document.getElementById("panel").classList.add("show");window.scrollTo({top:0,behavior:"smooth"})}
-function hidePanel(){document.getElementById("panel").classList.remove("show");document.getElementById("hero").style.display="flex";window.scrollTo({top:0,behavior:"smooth"})}
-function closeModal(){document.getElementById("modal").classList.remove("open")}
-function show(html){document.getElementById("content").innerHTML=html;document.getElementById("modal").classList.add("open")}
-function backBtn(label="رجوع"){return `<button class="back" onclick="closeModal()">← ${label}</button>`}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
 
-const morning=[
-["أصبحنا وأصبح الملك لله","أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير."],
-["رضيت بالله ربًا","رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا."],
-["سيد الاستغفار","اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت..."],
-["التسبيح","سبحان الله وبحمده."]
-];
-const evening=[
-["أمسينا وأمسى الملك لله","أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير."],
-["رضيت بالله ربًا","رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا."],
-["سيد الاستغفار","اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت..."],
-["التسبيح","سبحان الله وبحمده."]
-];
-function listZekr(items){return items.map(x=>`<div class="zekr"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}
-function openSec(id){
- if(id===3){openQuran();return}
- let title=sections[id-1].title,body="";
- if(id===1) body=listZekr(evening)+`<div class="zekr"><b>سورة الملك</b><p>يمكنك فتح السورة كاملة من قسم القرآن.</p><button class="bigbtn" onclick="openSurah(67,'الملك')">📖 قراءة سورة الملك</button></div>`;
- if(id===2) body=listZekr(morning);
- if(id===4) body=`<p>اختر المدينة ثم اضغط عرض المواقيت. تعتمد النتيجة على خدمة مواقيت خارجية وقد تختلف باختلاف طريقة الحساب.</p><select id="city"><option value="13.5795,44.0209">تعز</option><option value="15.3694,44.1910">صنعاء</option><option value="12.7855,45.0187">عدن</option><option value="21.3891,39.8579">مكة</option><option value="24.7136,46.6753">الرياض</option></select><button class="bigbtn" onclick="loadPrayer()">عرض مواقيت الصلاة</button><div id="prayerResult"></div>`;
- if(id===5) body=`<p class="center">اختر الذكر ثم اضغط على الزر للعد.</p><select id="tasbeehType"><option>أستغفر الله</option><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option></select><div class="counter" id="count">0</div><button class="bigbtn" onclick="increment()">📿 اضغط للتسبيح</button><button class="bigbtn" style="background:#64746c" onclick="resetCount()">تصفير العداد</button>`;
- if(id===6) body=listZekr([["الصلاة على النبي ﷺ","أكثروا من الصلاة والسلام على رسول الله ﷺ يوم الجمعة."],["قراءة سورة الكهف","يستحب قراءة سورة الكهف يوم الجمعة."],["الدعاء","تحرَّ أوقات إجابة الدعاء وأكثر من الذكر والصلاة على النبي ﷺ."]]);
- if(id===7) body=`<h3>الوضوء</h3>${listZekr([["1. النية والتسمية","انوِ الوضوء بقلبك وقل: بسم الله."],["2. غسل الكفين","اغسل كفيك ثلاث مرات."],["3. المضمضة والاستنشاق","تمضمض واستنشق ثم استنثر.
+<script>
+const statusBox=document.getElementById("status");
+
+const map=L.map("map").setView([13.5795,44.0208],14);
+
+L.tileLayer(
+"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+{attribution:"© OpenStreetMap contributors"}
+).addTo(map);
+
+let route=[];
+let progress=0;
+let speed=0;
+let night=false;
+let gas=false;
+let brake=false;
+let left=false;
+let right=false;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x91c9ed);
+
+const camera=new THREE.PerspectiveCamera(
+65,innerWidth/(innerHeight*.43),0.1,500
+);
+
+const renderer=new THREE.WebGLRenderer({
+canvas:document.getElementById("game"),
+antialias:true
+});
+
+renderer.setSize(innerWidth,innerHeight*.43);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x455344,2));
+
+const sunlight=new THREE.DirectionalLight(0xffffff,2);
+sunlight.position.set(-20,40,20);
+scene.add(sunlight);
+
+const ground=new THREE.Mesh(
+new THREE.PlaneGeometry(500,500),
+new THREE.MeshLambertMaterial({color:0x71845e})
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-0.2;
+scene.add(ground);
+
+// الطريق
+const road=new THREE.Mesh(
+new THREE.BoxGeometry(9,0.15,500),
+new THREE.MeshStandardMaterial({color:0x343b43})
+);
+road.position.set(0,0,-180);
+scene.add(road);
+
+// خطوط الطريق
+for(let z=0;z>-400;z-=12){
+const line=new THREE.Mesh(
+new THREE.BoxGeometry(.15,.03,5),
+new THREE.MeshBasicMaterial({color:0xffffff})
+);
+line.position.set(0,.1,z);
+scene.add(line);
+}
+
+// السيارة
+const car=new THREE.Group();
+scene.add(car);
+
+const body=new THREE.Mesh(
+new THREE.BoxGeometry(2,.8,4),
+new THREE.MeshStandardMaterial({
+color:0x168bd0,metalness:.3,roughness:.4
+})
+);
+body.position.y=.9;
+car.add(body);
+
+const cabin=new THREE.Mesh(
+new THREE.BoxGeometry(1.5,.7,1.8),
+new THREE.MeshStandardMaterial({color:0x17334b})
+);
+cabin.position.set(0,1.55,-.2);
+car.add(cabin);
+
+// العجلات
+for(let x of [-1,1]){
+for(let z of [-1.3,1.3]){
+const wheel=new THREE.Mesh(
+new THREE.CylinderGeometry(.38,.38,.2,16),
+new THREE.MeshStandardMaterial({color:0x111111})
+);
+wheel.rotation.z=Math.PI/2;
+wheel.position.set(x,.45,z);
+car.add(wheel);
+}
+}
+
+// المباني
+for(let i=0;i<35;i++){
+for(let side of [-1,1]){
+const h=5+Math.random()*12;
+const building=new THREE.Mesh(
+new THREE.BoxGeometry(5,h,7),
+new THREE.MeshStandardMaterial({
+color:[0xc5b59b,0xb7a58c,0xd2c4aa][i%3]
+})
+);
+building.position.set(side*(10+Math.random()*4),h/2,-i*12-10);
+scene.add(building);
+}
+}
+
+// سيارات المرور
+const traffic=[];
+for(let i=0;i<7;i++){
+const t=new THREE.Mesh(
+new THREE.BoxGeometry(1.8,.8,3.5),
+new THREE.MeshStandardMaterial({color:0xc34d3d})
+);
+t.position.set(i%2?4:-4,.8,-i*25-20);
+scene.add(t);
+traffic.push(t);
+}
+
+// أشخاص للمحاكاة
+const people=[];
+for(let i=0;i<10;i++){
+const p=new THREE.Mesh(
+new THREE.CapsuleGeometry(.25,.8,4,8),
+new THREE.MeshStandardMaterial({color:0x8b6545})
+);
+p.position.set(i%2?6:-6,.8,-i*15-10);
+scene.add(p);
+people.push(p);
+}
+
+// تحميل الطريق الحقيقي
+async function getLocation(name){
+const url="https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+
+encodeURIComponent(name+", Taiz, Yemen");
+
+const response=await fetch(url);
+const data=await response.json();
+
+if(!data.length)throw new Error("لم يتم العثور على "+name);
+
+return [Number(data[0].lon),Number(data[0].lat)];
+}
+
+async function loadRoute(){
+statusBox.textContent="جارٍ البحث عن الطريق الحقيقي...";
+
+try{
+const a=await getLocation("شارع الزنقل");
+const b=await getLocation("شارع جمال");
+const c=await getLocation("جولة المسبح");
+
+const url=
+"https://router.project-osrm.org/route/v1/driving/"+
+[a,b,c].map(x=>x.join(",")).join(";")+
+"?overview=full&geometries=geojson";
+
+const response=await fetch(url);
+const data=await response.json();
+
+if(data.code!=="Ok")throw new Error("تعذر إيجاد الطريق");
+
+const coordinates=data.routes[0].geometry.coordinates;
+
+if(window.routeLine)map.removeLayer(window.routeLine);
+
+window.routeLine=L.polyline(
+coordinates.map(p=>[p[1],p[0]]),
+{color:"#00aaff",weight:6}
+).addTo(map);
+
+map.fitBounds(window.routeLine.getBounds());
+
+route=coordinates;
+progress=0;
+
+statusBox.textContent=
+"تم تحميل الطريق! المسافة: "+
+(data.routes[0].distance/1000).toFixed(2)+" كم";
+
+}catch(error){
+statusBox.textContent=
+"تعذر تحميل الطريق: "+error.message+
+". تأكد من الإنترنت.";
+}
+}
+
+// التحكم
+function hold(id,callback){
+const el=document.getElementById(id);
+el.onpointerdown=e=>{e.preventDefault();callback(true)};
+el.onpointerup=()=>callback(false);
+el.onpointerleave=()=>callback(false);
+el.onpointercancel=()=>callback(false);
+}
+
+hold("gas",v=>gas=v);
+hold("brake",v=>brake=v);
+hold("left",v=>left=v);
+hold("right",v=>right=v);
+
+// الليل والنهار
+function toggleNight(){
+night=!night;
+scene.background=new THREE.Color(
+night?0x071326:0x91c9ed
+);
+sunlight.intensity=night?.25:2;
+}
+
+// تحريك السيارة
+function animate(){
+requestAnimationFrame(animate);
+
+if(gas)speed+=.003;
+if(brake)speed-=.006;
+if(!gas)speed-=.001;
+
+speed=Math.max(0,Math.min(.7,speed));
+
+if(route.length>1){
+progress+=speed*.00004;
+progress=Math.min(progress,1);
+}
+
+car.position.z=-progress*350;
+
+if(left)car.rotation.y=.25;
+else if(right)car.rotation.y=-.25;
+else car.rotation.y*=.9;
+
+camera.position.set(
+car.position.x+Math.sin(car.rotation.y)*8,
+6,
+car.position.z+12
+);
+
+camera.lookAt(
+car.position.x,
+1,
+car.position.z-8
+);
+
+traffic.forEach(t=>{
+t.position.z+=.08+speed*.2;
+if(t.position.z>10)t.position.z=-400;
+});
+
+people.forEach(p=>{
+p.position.z+=.02;
+if(p.position.z>10)p.position.z=-300;
+});
+
+renderer.render(scene,camera);
+}
+
+camera.position.set(0,6,12);
+camera.lookAt(0,0,-10);
+animate();
+
+window.addEventListener("resize",()=>{
+renderer.setSize(innerWidth,innerHeight*.43);
+camera.aspect=innerWidth/(innerHeight*.43);
+camera.updateProjectionMatrix();
+});
+</script>
+</body>
+</html>
